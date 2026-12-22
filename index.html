@@ -20,6 +20,7 @@
   }
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
@@ -379,19 +380,19 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
       <div class="identity-btns">
         <button id="btnLoadWork">載入我的作品</button>
         <button class="btn-display" id="btnDisplay">展示屏幕</button>
-        <button id="btnNewClass">開始新一班</button>
-        <button id="btnSettings" aria-expanded="false">設定（老師）</button>
+        <button id="btnNewClass" class="teacher-only" hidden>開始新一班</button>
+        <button id="btnSettings" class="teacher-only" hidden aria-expanded="false">設定（老師）</button>
       </div>
       <p class="save-status" id="saveStatus" role="status">先輸入姓名、班級、座號，作品會自動存檔。</p>
     </div>
-    <div class="confirm-row" id="newClassConfirm">
+    <div class="confirm-row teacher-only" id="newClassConfirm" hidden>
       <span>開始新一班會清空這台電腦上的畫面與想法（雲端已存的作品不會刪），確定嗎？</span>
       <button class="btn-danger" id="btnNewClassYes">確定清空</button>
       <button id="btnNewClassNo">取消</button>
     </div>
-    <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="settings-panel teacher-only" id="settingsPanel" hidden>
       <h2 class="serif">老師設定：雲端端點</h2>
-      <p>已預設老師部署的 Google Apps Script 端點，學生打開就自動連雲端，作品與「想一想」想法會存到你的 Google 試算表，展示屏幕也從雲端讀取，不用再填。如需更換，把新部署網址（https://script.google.com/macros/s/…/exec）貼在這裡儲存；清空儲存則改回本機模式（作品只存這台電腦）。展示用「展示屏幕」按鈕或網址加 ?display=1 進入。</p>
+      <p>端點已預設寫在程式裡，學生畫面看不到也改不了，學生打開就自動連雲端，作品與「想一想」想法會存到你的 Google 試算表，展示屏幕也從雲端讀取。如需更換，把新部署網址（https://script.google.com/macros/s/…/exec）貼在這裡儲存；清空儲存則回到程式預設的雲端端點，不會停用存檔。這個設定區只有網址加 ?teacher=1 才會出現；展示用「展示屏幕」按鈕或網址加 ?display=1 進入。</p>
       <div class="endpoint-row">
         <input id="endpointInput" type="url" inputmode="url" autocomplete="off"
           placeholder="https://script.google.com/macros/s/…/exec" aria-label="Apps Script 端點網址">
@@ -543,7 +544,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
     <h2 class="serif">原文全文</h2>
     <p class="serif" id="fullText"></p>
   </section>
-  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表（端點已預設，老師可在「設定（老師）」更換）；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。下一班上課前按「開始新一班」清空這台電腦的畫面，已存雲端的作品不會被刪。</footer>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
 </div>
 
 <script>
@@ -1700,15 +1701,18 @@ $("btnShowAll").addEventListener("click",function(){
 /* ================= 學生身分・雲端存檔・展示屏幕 =================
    身分不用代碼：姓名＋班級＋座號就是唯一鍵，輸入後記在本機，
    換電腦輸入相同資料即可載入接著做。
-   後端協定（老師的 Google Apps Script＋試算表，端點在「設定」填入）：
+   後端協定（老師的 Google Apps Script＋試算表，後端只有 save／load／list，沒有刪除功能）：
    POST JSON {action:'save', student:{name,class,seat}, work:{...}, ideas:[...], updatedAt}
         以 text/plain 送出避免 CORS preflight，回 {ok:true}
    GET  ?action=load&class=&seat=&name=  回 {ok:true, work, ideas}
    GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
-   端點未設定或離線時，作品存 localStorage，本機功能照常。 */
+   端點預設寫在程式裡；學生畫面不顯示設定區與「開始新一班」，
+   只有網址加 ?teacher=1（且非展示模式）才出現老師功能，學生無法清空或更換端點。
+   離線時作品先存 localStorage，本機功能照常。 */
 var ID_KEY="huxinting-identity-v1", EP_KEY="huxinting-endpoint-v1";
-/* 老師已部署的 Apps Script 端點：學生打開即自動連雲端，不需在設定區填；
-   設定區仍可改端點，清空儲存則改回本機模式。 */
+/* 老師已部署的 Apps Script 端點，固定寫在程式裡：學生打開即自動連雲端。
+   只有老師模式（?teacher=1）能更換端點；清空或無效的舊儲存值一律回到這個預設值，
+   不會讓雲端存檔被停用。 */
 var DEFAULT_ENDPOINT="https://script.google.com/macros/s/AKfycbyfcRzr0QUpMnLdyWHxKj6N09YVESnvIHQJJhccULBWbNgUYytP3v9S-mKg7aHz4b9LKw/exec";
 var WORK_PREFIX="huxinting-work-v1:", DRAFT_KEY="huxinting-draft-v1";
 var endpoint="", currentOwnerKey=null, loadingWork=false;
@@ -1869,10 +1873,6 @@ async function doSave(){
     setStatus("學生資料已變更，畫面還是上一位的作品；按「載入我的作品」切換到 "+identityLabel(id)+"。");
     return;
   }
-  if(!endpoint){
-    setStatus("已存本機 "+nowTime()+"（雲端端點已停用，老師可在「設定」恢復）");
-    return;
-  }
   var token=++saveToken;
   setStatus("存檔中…");
   try{
@@ -1936,9 +1936,7 @@ async function loadForIdentity(){
   if(currentOwnerKey&&currentOwnerKey!==key)resetWorkEmpty();
   currentOwnerKey=key;
   if(cloudFailed)setStatus("雲端連不上，這台電腦也沒有你的存檔；先開始做，作品會存在本機。");
-  else setStatus(endpoint
-    ? "還沒有你的存檔，開始做吧，系統會自動存到雲端。"
-    : "還沒有你的存檔，開始做吧，作品會自動存在這台電腦。");
+  else setStatus("還沒有你的存檔，開始做吧，系統會自動存到雲端。");
   if(currentWorkNonEmpty())forceSave();else lastSnap=snapshotString();
 }
 
@@ -2020,20 +2018,16 @@ function sortDisplayItems(items){
     });
 }
 async function fetchDisplayItems(){
-  if(endpoint){
-    try{
-      var res=await fetch(endpointURL({action:"list"}),{cache:"no-store"});
-      var json=await res.json();
-      if(!res.ok||!json||json.ok===false||!Array.isArray(json.items))throw new Error("list failed");
-      display.source="雲端";
-      return sortDisplayItems(json.items);
-    }catch(e){
-      display.source="本機（雲端連不上）";
-      return sortDisplayItems(localDisplayItems());
-    }
+  try{
+    var res=await fetch(endpointURL({action:"list"}),{cache:"no-store"});
+    var json=await res.json();
+    if(!res.ok||!json||json.ok===false||!Array.isArray(json.items))throw new Error("list failed");
+    display.source="雲端";
+    return sortDisplayItems(json.items);
+  }catch(e){
+    display.source="本機（雲端連不上）";
+    return sortDisplayItems(localDisplayItems());
   }
-  display.source="本機（雲端端點已停用）";
-  return sortDisplayItems(localDisplayItems());
 }
 function formatUpdated(iso){
   var d=new Date(iso);
@@ -2183,12 +2177,31 @@ function stepDisplayStudent(dir){
 /* ---- 初始化身分／端點／事件 ---- */
 function initCloud(){
   var params=new URLSearchParams(window.location.search);
-  /* 端點只能由老師在設定區填入，不接受網址參數指定，避免學生資料被導向別的伺服器 */
+  /* 老師功能（設定區、「開始新一班」）只有 ?teacher=1 才出現；
+     一般學生網址與 ?display=1 展示模式一律移除，學生看不到也點不到。
+     端點不接受網址參數指定，避免學生資料被導向別的伺服器。 */
+  var isTeacher=params.get("teacher")==="1"&&params.get("display")!=="1";
+  if(isTeacher){
+    ["btnNewClass","btnSettings","newClassConfirm"].forEach(function(elId){
+      $(elId).hidden=false;
+    });
+    /* settingsPanel 維持收合，點「設定（老師）」才展開 */
+  }else{
+    ["btnNewClass","btnSettings","newClassConfirm","settingsPanel"].forEach(function(elId){
+      var el=$(elId);
+      if(el&&el.parentNode)el.parentNode.removeChild(el);
+    });
+  }
+  /* 端點固定用程式預設值；只有老師模式儲存過的合法端點才沿用。
+     清空或無效的舊儲存值（例如先前被清空）一律回到預設，雲端存檔不會被停用。 */
   var storedEndpoint=lsGet(EP_KEY);
-  if(storedEndpoint===null)endpoint=DEFAULT_ENDPOINT;
-  else if(!storedEndpoint.trim())endpoint=""; /* 老師在設定區清空＝本機模式 */
-  else endpoint=validEndpoint(storedEndpoint.trim())?storedEndpoint.trim():DEFAULT_ENDPOINT;
-  $("endpointInput").value=endpoint;
+  if(storedEndpoint&&validEndpoint(storedEndpoint.trim())){
+    endpoint=storedEndpoint.trim();
+  }else{
+    endpoint=DEFAULT_ENDPOINT;
+    if(storedEndpoint!==null)lsDel(EP_KEY);
+  }
+  if(isTeacher)$("endpointInput").value=endpoint;
   try{
     var savedId=JSON.parse(lsGet(ID_KEY)||"null");
     if(savedId){
@@ -2225,48 +2238,54 @@ function initCloud(){
     this.setAttribute("aria-pressed",display.paused?"true":"false");
     renderDisplay();scheduleDisplay();
   });
-  $("btnSettings").addEventListener("click",function(){
-    var panel=$("settingsPanel");
-    panel.hidden=!panel.hidden;
-    this.setAttribute("aria-expanded",panel.hidden?"false":"true");
-    if(!panel.hidden)$("endpointInput").focus();
-  });
-  $("btnSaveEndpoint").addEventListener("click",function(){
-    var value=$("endpointInput").value.trim();
-    if(value&&!validEndpoint(value)){
-      setStatus("端點要是 Apps Script 部署網址（https://script.google.com/macros/s/…/exec），請檢查後再儲存。");
-      $("endpointInput").focus();
-      return;
-    }
-    endpoint=value;
-    lsSet(EP_KEY,value); /* 存空字串代表停用雲端，重新整理仍是本機模式 */
-    if(!value){
-      setStatus("已清除雲端端點，作品改存這台電腦（本機模式）。");
-      return;
-    }
-    setStatus("雲端端點已儲存，之後作品會存到老師的 Google 試算表。");
-    if(identityComplete(getIdentity())){
-      if(currentWorkNonEmpty())forceSave(); /* 目前作品直接上傳，不被舊存檔蓋掉 */
-      else loadForIdentity();
-    }
-  });
-  $("btnNewClass").addEventListener("click",function(){
-    $("newClassConfirm").classList.add("show");
-  });
-  $("btnNewClassNo").addEventListener("click",function(){
-    $("newClassConfirm").classList.remove("show");
-  });
-  $("btnNewClassYes").addEventListener("click",function(){
-    $("newClassConfirm").classList.remove("show");
-    resetWorkEmpty(); /* 只清本機畫面與想法，不刪雲端已存資料 */
-    $("idName").value="";$("idClass").value="";$("idSeat").value="";
-    ["idName","idClass","idSeat"].forEach(function(elId){$(elId).classList.remove("invalid");});
-    lsDel(ID_KEY);lsDel(DRAFT_KEY);
-    currentOwnerKey=null;
-    lastSnap=snapshotString();
-    setStatus("已開始新一班：畫面清空，請下一位學生輸入姓名、班級、座號。雲端已存作品未刪除。");
-    $("idName").focus();
-  });
+  if(isTeacher){
+    $("btnSettings").addEventListener("click",function(){
+      var panel=$("settingsPanel");
+      panel.hidden=!panel.hidden;
+      this.setAttribute("aria-expanded",panel.hidden?"false":"true");
+      if(!panel.hidden)$("endpointInput").focus();
+    });
+    $("btnSaveEndpoint").addEventListener("click",function(){
+      var value=$("endpointInput").value.trim();
+      if(value&&!validEndpoint(value)){
+        setStatus("端點要是 Apps Script 部署網址（https://script.google.com/macros/s/…/exec），請檢查後再儲存。");
+        $("endpointInput").focus();
+        return;
+      }
+      if(!value){
+        /* 清空不是停用雲端，而是回到程式預設的端點 */
+        endpoint=DEFAULT_ENDPOINT;
+        lsDel(EP_KEY);
+        $("endpointInput").value=endpoint;
+        setStatus("已回到預設雲端端點，作品會存到老師的 Google 試算表。");
+      }else{
+        endpoint=value;
+        lsSet(EP_KEY,value);
+        setStatus("雲端端點已儲存，之後作品會存到老師的 Google 試算表。");
+      }
+      if(identityComplete(getIdentity())){
+        if(currentWorkNonEmpty())forceSave(); /* 目前作品直接上傳，不被舊存檔蓋掉 */
+        else loadForIdentity();
+      }
+    });
+    $("btnNewClass").addEventListener("click",function(){
+      $("newClassConfirm").classList.add("show");
+    });
+    $("btnNewClassNo").addEventListener("click",function(){
+      $("newClassConfirm").classList.remove("show");
+    });
+    $("btnNewClassYes").addEventListener("click",function(){
+      $("newClassConfirm").classList.remove("show");
+      resetWorkEmpty(); /* 只清本機畫面與想法，不刪雲端已存資料 */
+      $("idName").value="";$("idClass").value="";$("idSeat").value="";
+      ["idName","idClass","idSeat"].forEach(function(elId){$(elId).classList.remove("invalid");});
+      lsDel(ID_KEY);lsDel(DRAFT_KEY);
+      currentOwnerKey=null;
+      lastSnap=snapshotString();
+      setStatus("已開始新一班：畫面清空，請下一位學生輸入姓名、班級、座號。雲端已存作品未刪除。");
+      $("idName").focus();
+    });
+  }
   window.addEventListener("beforeunload",function(){saveLocalNow();});
 
   /* 自動存檔偵測：人物、場景、背景、表情、情緒順序、動作、台詞、出場順序有變就存 */
