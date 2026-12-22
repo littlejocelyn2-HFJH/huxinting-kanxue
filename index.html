@@ -1730,12 +1730,29 @@ function getIdentity(){
   return {name:$("idName").value.trim(),"class":$("idClass").value.trim(),seat:$("idSeat").value.trim()};
 }
 function identityComplete(id){return !!(id.name&&id["class"]&&id.seat);}
-function identityKey(id){return id["class"]+"|"+id.seat+"|"+id.name;}
+/* 送出／載入前正規化身分：班級、座號去除前導零（01→1、0701→701），姓名去頭尾空白。
+   試算表會把 01 存成數字 1，若原樣送出，後端以「班級＋座號＋姓名」比對時對不起來，
+   每次自動存檔就新增一列。輸入框與畫面顯示維持學生原輸入，不改動。 */
+function normalizeNumericPart(v){
+  return String(v==null?"":v).trim().replace(/^0+(?=\d)/,"");
+}
+function normalizeIdentity(id){
+  id=id||{};
+  return {name:String(id.name||"").trim(),
+    "class":normalizeNumericPart(id["class"]),seat:normalizeNumericPart(id.seat)};
+}
+function identityKey(id){
+  var n=normalizeIdentity(id);
+  return n["class"]+"|"+n.seat+"|"+n.name;
+}
 function identityLabel(id){
   if(!id)return "";
-  var cls=id["class"]+(id["class"].endsWith("班")?"":"班");
-  var seat=id.seat+(id.seat.endsWith("號")?"":"號");
-  return cls+" "+seat+" "+id.name;
+  /* 雲端讀回的班級／座號可能是數字（試算表存成數字），先轉字串再顯示 */
+  var cls=String(id["class"]==null?"":id["class"]).trim();
+  var seat=String(id.seat==null?"":id.seat).trim();
+  cls=cls+(cls.endsWith("班")?"":"班");
+  seat=seat+(seat.endsWith("號")?"":"號");
+  return cls+" "+seat+" "+String(id.name||"").trim();
 }
 function validateIdentity(focusFirst){
   var id=getIdentity(), ok=true, first=null;
@@ -1830,7 +1847,8 @@ function resetWorkEmpty(){
 
 /* ---- 本機存檔與雲端送出 ---- */
 function buildPayload(){
-  return {action:"save",student:getIdentity(),work:serializeWork(),
+  /* 送出前正規化：座號 01 以 1 送出，與試算表存的數字 1 對得起來，不再重複新增列 */
+  return {action:"save",student:normalizeIdentity(getIdentity()),work:serializeWork(),
     ideas:clone(thoughts),updatedAt:new Date().toISOString()};
 }
 function saveLocalNow(){
@@ -1900,13 +1918,14 @@ function scheduleSave(){
 /* ---- 載入作品（雲端優先，本機備援） ---- */
 async function loadForIdentity(){
   if(!validateIdentity(true))return;
-  var id=getIdentity(), key=identityKey(id), token=++loadToken;
+  var id=getIdentity(), nid=normalizeIdentity(id), key=identityKey(id), token=++loadToken;
   loadingWork=true;
   setStatus("載入 "+identityLabel(id)+" 的作品中…");
   var cloudItem=null, cloudReached=false, cloudFailed=false;
   if(endpoint){
     try{
-      var res=await fetch(endpointURL({action:"load","class":id["class"],seat:id.seat,name:id.name}),
+      /* 載入前同樣正規化：座號 01 以 1 查詢，才找得到試算表裡存成數字 1 的那列 */
+      var res=await fetch(endpointURL({action:"load","class":nid["class"],seat:nid.seat,name:nid.name}),
         {cache:"no-store"});
       var json=await res.json();
       if(!res.ok||!json||json.ok===false)throw new Error("load failed");
@@ -1916,7 +1935,9 @@ async function loadForIdentity(){
   }
   if(token!==loadToken)return;
   loadingWork=false;
-  var item=cloudItem||readLocalWork(key);
+  /* 本機備援同時找正規化鍵與舊版原輸入鍵（例如舊存檔以座號 01 為鍵） */
+  var item=cloudItem||readLocalWork(key)
+    ||readLocalWork(id["class"]+"|"+id.seat+"|"+id.name);
   if(item){
     if(!workNonEmpty(item.work,item.ideas)&&currentWorkNonEmpty()&&!currentOwnerKey){
       /* 先做了作品才填身分，而雲端/本機只有空紀錄：保留目前作品並存上去 */
@@ -1990,8 +2011,11 @@ function displayScenesOf(item){
       if(sc&&sc.cast&&sc.cast.length)out.push({act:act,scene:sc});
     });
   });
-  if(!out.length&&work.actScenes&&work.actScenes[0]&&work.actScenes[0][0])
-    out.push({act:0,scene:work.actScenes[0][0]});
+  if(!out.length){
+    if(work.actScenes&&work.actScenes[0]&&work.actScenes[0][0])
+      out.push({act:0,scene:work.actScenes[0][0]});
+    else out.push({act:0,scene:{name:"場景1",cast:[]}}); /* work 為 null 時展示空舞台＋想法，不出錯 */
+  }
   return out;
 }
 function localDisplayItems(){
@@ -2008,8 +2032,38 @@ function localDisplayItems(){
   }catch(e){}
   return items;
 }
+function displayItemTime(item){
+  var t=(item&&item.updatedAt)?new Date(item.updatedAt).getTime():NaN;
+  return isNaN(t)?0:t;
+}
+/* 展示去重：同一學生（身分先正規化，座號 01 與 1 視為同一人）多筆只保留一筆輪播。
+   原則取 updatedAt 最新一筆；但最新一筆 work 為 null（例如舊資料被截斷讀不回來）時，
+   改取最新一筆完整版本（work 非 null），不讓壞紀錄蓋掉較早的好作品。
+   updatedAt 相同或缺失時，後出現的紀錄（試算表較後面的列）視為較新。 */
+function dedupeDisplayItems(items){
+  var byKey={}, order=[];
+  (items||[]).forEach(function(item){
+    if(!item||!item.student)return;
+    var key=identityKey(item.student);
+    if(!byKey[key]){byKey[key]=[];order.push(key);}
+    byKey[key].push(item);
+  });
+  return order.map(function(key){
+    var group=byKey[key];
+    var complete=group.filter(function(item){
+      return item.work&&typeof item.work==="object";
+    });
+    var pool=complete.length?complete:group;
+    var best=pool[0];
+    pool.forEach(function(item){
+      if(displayItemTime(item)>=displayItemTime(best))best=item;
+    });
+    return best;
+  });
+}
 function sortDisplayItems(items){
-  return items.filter(function(item){return workNonEmpty(item.work,item.ideas);})
+  return dedupeDisplayItems(items)
+    .filter(function(item){return workNonEmpty(item.work,item.ideas);})
     .sort(function(a,b){
       var sa=a.student||{},sb=b.student||{};
       return String(sa["class"]||"").localeCompare(String(sb["class"]||""),"zh-Hant",{numeric:true})
