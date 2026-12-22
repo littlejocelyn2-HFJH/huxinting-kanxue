@@ -204,8 +204,17 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
 .id-field input.invalid{border-color:var(--red);outline:2px solid var(--red);outline-offset:0}
 .id-field .req{color:var(--red)}
 #idName{width:170px}#idClass{width:130px}#idSeat{width:100px}
-.identity-btns{display:flex;flex-wrap:wrap;gap:8px}
+.identity-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .btn-display{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:700}
+.btn-submit{background:var(--red);color:var(--red-ink);border:2px solid var(--red);
+  font-size:21px;font-weight:800;letter-spacing:.06em;padding:12px 34px;min-height:56px;
+  border-radius:12px;box-shadow:0 6px 18px rgba(156,58,43,.35)}
+.btn-submit:hover{border-color:var(--red);filter:brightness(1.08)}
+.btn-submit:disabled{opacity:.55;cursor:not-allowed;filter:none}
+.submit-msg{margin:14px 0 2px;padding:14px 20px;border-radius:12px;
+  font-size:clamp(18px,2.2vw,22px);font-weight:800;line-height:1.55;letter-spacing:.03em}
+.submit-msg.ok{background:var(--teal);color:var(--teal-ink)}
+.submit-msg.err{background:var(--red);color:var(--red-ink)}
 .save-status{margin-left:auto;color:var(--muted);font-size:15.5px;padding-bottom:12px;line-height:1.5}
 .save-status b{color:var(--teal)}
 .settings-panel{margin-top:12px;background:var(--panel2);border:1px solid var(--line);
@@ -362,14 +371,14 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
     </div>
     <div class="steps" aria-hidden="true">
       <span><b>1</b>填姓名班級座號</span><span><b>2</b>拉人物進場</span>
-      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span>
+      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span><span><b>5</b>按「完成送出」</span>
     </div>
   </header>
 
   <section class="identity-bar" aria-label="學生資料與存檔">
     <div class="identity-row">
       <div class="identity-title serif">學生資料
-        <small>不用代碼，輸入姓名、班級、座號就會自動存檔；換電腦輸入相同資料，就能接著做。</small>
+        <small>不用代碼，輸入姓名、班級、座號就會自動存檔；換電腦輸入相同資料，就能接著做。做完記得按紅色「完成送出」，看到「老師收到了」才算交出去。</small>
       </div>
       <label class="id-field"><span>姓名 <span class="req" aria-hidden="true">*</span></span>
         <input id="idName" type="text" maxlength="20" autocomplete="off" aria-required="true" placeholder="例：王小明">
@@ -381,6 +390,7 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
         <input id="idSeat" type="text" inputmode="numeric" maxlength="10" autocomplete="off" aria-required="true" placeholder="例：12">
       </label>
       <div class="identity-btns">
+        <button class="btn-submit" id="btnSubmit">✓ 完成送出</button>
         <button id="btnLoadWork">載入我的作品</button>
         <button class="btn-display" id="btnDisplay">展示屏幕</button>
         <button id="btnNewClass" class="teacher-only" hidden>開始新一班</button>
@@ -388,6 +398,7 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
       </div>
       <p class="save-status" id="saveStatus" role="status">先輸入姓名、班級、座號，作品會自動存檔。</p>
     </div>
+    <p class="submit-msg" id="submitMsg" role="alert" hidden></p>
     <div class="confirm-row teacher-only" id="newClassConfirm" hidden>
       <span>開始新一班會清空這台電腦上的畫面與想法（雲端已存的作品不會刪），確定嗎？</span>
       <button class="btn-danger" id="btnNewClassYes">確定清空</button>
@@ -549,7 +560,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
     <h2 class="serif">原文全文</h2>
     <p class="serif" id="fullText"></p>
   </section>
-  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。做完按上方紅色「完成送出」，看到「已送出！老師收到了」就是交出去了；送出後再改動會繼續自動存檔，也可以再按一次送出。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
 </div>
 
 <script>
@@ -1766,6 +1777,7 @@ var DEFAULT_ENDPOINT="https://script.google.com/macros/s/AKfycbyfcRzr0QUpMnLdyWH
 var WORK_PREFIX="huxinting-work-v1:", DRAFT_KEY="huxinting-draft-v1";
 var endpoint="", currentOwnerKey=null, loadingWork=false;
 var loadToken=0, saveToken=0, lastSnap="", saveTimer=null, identityTimer=null;
+var submitting=false; /* 「完成送出」進行中：按鈕停用，自動存檔先讓路 */
 
 function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
@@ -1775,6 +1787,18 @@ function nowTime(){
   return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
 }
 function setStatus(text){$("saveStatus").textContent=text;}
+function nowTimeSec(){
+  var d=new Date();
+  return nowTime()+":"+("0"+d.getSeconds()).slice(-2);
+}
+/* 「完成送出」的明確確認橫幅：成功／失敗都大字顯示，學生不用猜 */
+function showSubmitMessage(text,ok){
+  var el=$("submitMsg");
+  el.textContent=text;
+  el.className="submit-msg "+(ok?"ok":"err");
+  el.hidden=false;
+}
+function hideSubmitMessage(){$("submitMsg").hidden=true;}
 function getIdentity(){
   return {name:$("idName").value.trim(),"class":$("idClass").value.trim(),seat:$("idSeat").value.trim()};
 }
@@ -1936,7 +1960,7 @@ function endpointURL(params){
   return base+(base.indexOf("?")>=0?"&":"?")+qs;
 }
 async function doSave(){
-  if(loadingWork)return;
+  if(loadingWork||submitting)return; /* 送出中先不搶送，之後偵測到差異會再自動存 */
   var payload=saveLocalNow();
   lastSnap=snapshotString();
   var id=payload.student;
@@ -1970,6 +1994,54 @@ function forceSave(){
 function scheduleSave(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(doSave,900); /* 防抖：連續編輯只送最後一次 */
+}
+/* 「完成送出」：不等防抖，立刻把目前作品與想法存到雲端，並給學生明確確認。
+   自動存檔照舊保留；送出後再改動，仍會自動存，也可以再按一次送出。 */
+async function submitWork(){
+  if(submitting)return;
+  if(!validateIdentity(true)){
+    showSubmitMessage("還沒送出：請先填好姓名、班級、座號（紅框處），再按「完成送出」。",false);
+    return;
+  }
+  if(loadingWork){
+    showSubmitMessage("作品載入中，請等載入完成再按「完成送出」。",false);
+    return;
+  }
+  var id=getIdentity();
+  if(currentOwnerKey&&identityKey(id)!==currentOwnerKey){
+    showSubmitMessage("還沒送出：畫面還是上一位同學的作品，請先按「載入我的作品」切換到 "
+      +identityLabel(id)+"，再按「完成送出」。",false);
+    setStatus("學生資料已變更，畫面還是上一位的作品；按「載入我的作品」切換到 "+identityLabel(id)+"。");
+    return;
+  }
+  submitting=true;
+  clearTimeout(saveTimer); /* 取消待送的自動存檔，這次直接送最新版 */
+  var btn=$("btnSubmit");
+  btn.disabled=true;
+  btn.textContent="送出中…";
+  hideSubmitMessage();
+  setStatus("送出中…");
+  var token=++saveToken;
+  var payload=saveLocalNow(); /* 先存本機，送出失敗內容也不會不見 */
+  lastSnap=snapshotString();
+  try{
+    var res=await fetch(endpoint,{method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)});
+    var text=await res.text(), json=null;
+    try{json=JSON.parse(text);}catch(e){}
+    if(!res.ok||(json&&json.ok===false))throw new Error("submit failed");
+    var msg="已送出！老師收到了（"+nowTimeSec()+"）";
+    showSubmitMessage("✓ "+msg+"，可以放心了。之後再改，記得再按一次「完成送出」。",true);
+    if(token===saveToken)setStatus(msg+"（雲端）");
+  }catch(e){
+    showSubmitMessage("送出失敗，請再按一次「完成送出」。作品還在畫面上，沒有不見。",false);
+    if(token===saveToken)setStatus("送出失敗，請再按一次（已先存本機 "+nowTime()+"）");
+  }finally{
+    submitting=false;
+    btn.disabled=false;
+    btn.textContent="✓ 完成送出";
+  }
 }
 
 /* ---- 載入作品（雲端優先，本機備援） ---- */
@@ -2327,6 +2399,7 @@ function initCloud(){
   ["idName","idClass","idSeat"].forEach(function(elId){
     $(elId).addEventListener("input",function(){
       this.classList.remove("invalid");
+      hideSubmitMessage(); /* 身分變了，舊的送出確認不算數 */
       lsSet(ID_KEY,JSON.stringify(getIdentity())); /* 自動記住身分 */
       clearTimeout(identityTimer);
       var id=getIdentity();
@@ -2338,6 +2411,7 @@ function initCloud(){
       }
     });
   });
+  $("btnSubmit").addEventListener("click",submitWork);
   $("btnLoadWork").addEventListener("click",loadForIdentity);
   $("btnDisplay").addEventListener("click",openDisplay);
   $("btnDisplayClose").addEventListener("click",closeDisplay);
