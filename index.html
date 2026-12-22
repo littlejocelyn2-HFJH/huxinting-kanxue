@@ -62,6 +62,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .scene-tab{font-size:18px;padding:8px 20px;border-radius:999px;min-height:46px}
 .scene-tab[aria-selected="true"]{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700}
 .btn-add-scene{border-style:dashed;border-color:var(--gold);color:var(--gold);font-weight:700;font-size:17px}
+.btn-add-scene:disabled,#btnDupScene:disabled,.btn-add:disabled{opacity:.42;cursor:not-allowed}
+.scene-limit{color:var(--red);font-weight:700;font-size:16px}
 .scene-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
 .scene-tools label{font-size:16px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .scene-name-input{font:inherit;font-size:18px;font-weight:700;padding:8px 14px;border-radius:10px;
@@ -138,6 +140,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .thought-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
 .btn-add{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700;font-size:18px;padding:10px 24px}
 .btn-clear-thoughts{margin-left:auto;font-size:15.5px;color:var(--muted)}
+.thought-limit{color:var(--red);font-weight:700;font-size:16px;margin:10px 0 0;line-height:1.6}
 .confirm-row{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
   background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16.5px}
 .confirm-row.show{display:flex}
@@ -451,6 +454,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
       <span class="scene-label">場 景</span>
       <div class="scene-tabs" id="sceneTabs" role="tablist" aria-label="本幕場景"></div>
       <button class="btn-add-scene" id="btnAddScene">＋ 增加場景</button>
+      <span class="scene-limit" id="sceneLimitHint" role="status" hidden>這一幕最多6個場景</span>
     </div>
     <div class="scene-tools">
       <label>場景名稱
@@ -467,7 +471,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
       <button class="btn-danger" id="btnDelSceneYes">確定刪除</button>
       <button id="btnDelSceneNo">取消</button>
     </div>
-    <p class="scene-hint">一幕不只一個場景：按「＋ 增加場景」開新場景（空舞台，人物自己拉），點場景名稱可以改名（例如「上船」「亭上飲酒」）；複製場景方便接著做連續動作。每個場景的人物、位置、背景各自保留。</p>
+    <p class="scene-hint">一幕不只一個場景：按「＋ 增加場景」開新場景（空舞台，人物自己拉），點場景名稱可以改名（例如「上船」「亭上飲酒」）；複製場景方便接著做連續動作。每個場景的人物、位置、背景各自保留（每一幕最多6個場景）。</p>
   </section>
 
   <div class="grid">
@@ -509,8 +513,8 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
         <div class="emo-seq" id="emoSeq"></div>
         <div class="group-label">動 作</div>
         <div class="opts" id="actOpts"></div>
-        <div class="group-label">台 詞（改成你們的詮釋）</div>
-        <textarea id="lineInput" rows="2" maxlength="60" aria-label="角色台詞"></textarea>
+        <div class="group-label">台 詞 <span class="sub-note">（改成你們的詮釋，最多100字）</span></div>
+        <textarea id="lineInput" rows="2" maxlength="100" aria-label="角色台詞，最多100字"></textarea>
         <div class="line-row">
           <button id="btnShowAll" aria-pressed="false">顯示全部台詞</button>
           <button id="btnSpeak">試聽台詞</button>
@@ -528,6 +532,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
           <button class="btn-add" id="btnAddThought">加入想法</button>
           <button class="btn-clear-thoughts" id="btnClearThoughts">清空本幕想法</button>
         </div>
+        <p class="thought-limit" id="thoughtLimit" role="status" hidden>這一幕最多10則想法，請先刪除一則再加入。</p>
         <div class="confirm-row" id="clearConfirm">
           <span>確定清空本幕全部想法嗎？</span>
           <button class="btn-danger" id="btnClearYes">確定清空</button>
@@ -535,7 +540,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
         </div>
         <p class="thought-empty" id="thoughtEmpty">還沒有想法，寫下第一個吧。</p>
         <ul class="thought-list" id="thoughtList"></ul>
-        <p class="storage-note">想法會連同上方姓名、班級、座號一起存到老師的 Google 試算表；每一幕各自保留。</p>
+        <p class="storage-note">想法會連同上方姓名、班級、座號一起存到老師的 Google 試算表；每一幕各自保留、最多10則。</p>
       </section>
     </aside>
   </div>
@@ -544,7 +549,7 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
     <h2 class="serif">原文全文</h2>
     <p class="serif" id="fullText"></p>
   </section>
-  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
 </div>
 
 <script>
@@ -871,6 +876,30 @@ var FALLBACK={
   tongzi:{expr:"calm",emos:[],act:"nod",line:"酒正沸，請用。"}
 };
 function clone(o){return JSON.parse(JSON.stringify(o));}
+/* 防灌爆上限：每幕場景最多6個、每幕想法最多10則、台詞最多100字。
+   舊作品若超過（例如狂按增加場景加到221個），載入與展示時自動截斷：
+   有場上人物的場景優先保留（維持原順序），不足6個再以最前面的空場景補滿。 */
+var MAX_SCENES_PER_ACT=6, MAX_THOUGHTS_PER_ACT=10, MAX_LINE_LENGTH=100;
+function sceneHasCast(sc){
+  return !!(sc&&Array.isArray(sc.cast)&&sc.cast.some(function(e){
+    return e&&CHAR_ORDER.indexOf(e.id)>=0;
+  }));
+}
+function limitScenesPerAct(scenes){
+  if(!Array.isArray(scenes))return [];
+  if(scenes.length<=MAX_SCENES_PER_ACT)return scenes.slice();
+  var keep={},count=0;
+  scenes.forEach(function(sc,i){
+    if(count<MAX_SCENES_PER_ACT&&sceneHasCast(sc)){keep[i]=1;count++;}
+  });
+  scenes.forEach(function(sc,i){
+    if(count<MAX_SCENES_PER_ACT&&!keep[i]){keep[i]=1;count++;}
+  });
+  return scenes.filter(function(sc,i){return !!keep[i];});
+}
+function limitIdeas(arr){
+  return (Array.isArray(arr)?arr:[]).slice(0,MAX_THOUGHTS_PER_ACT);
+}
 /* 每幕可有多個場景，學生自行增加：每個場景有自己的名稱、背景、人物陣容與編輯設定，
    一開始全空，不預放任何人物，全部由學生自己拉進來；三幕各自保留（重新整理回到空舞台）。
    想一想蒐集維持每幕一份，不隨場景分。 */
@@ -1183,6 +1212,10 @@ function syncSceneBar(){
   });
   var inp=$("sceneNameInput");
   if(document.activeElement!==inp)inp.value=curScene().name;
+  var atSceneLimit=sceneList().length>=MAX_SCENES_PER_ACT;
+  $("btnAddScene").disabled=atSceneLimit;
+  $("btnDupScene").disabled=atSceneLimit;
+  $("sceneLimitHint").hidden=!atSceneLimit;
   $("btnDelScene").disabled=sceneList().length<=1;
   $("bgOpts").querySelectorAll(".bg-opt").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.value===curScene().bg?"true":"false");
@@ -1204,6 +1237,10 @@ function gotoScene(i){
     : "「"+curScene().name+"」是空舞台——從下方人物區把人物拉進來吧。",true);
 }
 function addScene(){
+  if(sceneList().length>=MAX_SCENES_PER_ACT){
+    setCaption("","這一幕最多6個場景——先刪除一個場景，才能再增加。",true);
+    return;
+  }
   stopPlay();
   state.sceneSeq[state.act]++;
   var sc=newScene(state.act,"場景"+state.sceneSeq[state.act]);
@@ -1213,6 +1250,10 @@ function addScene(){
   var inp=$("sceneNameInput");inp.focus();inp.select();
 }
 function duplicateScene(){
+  if(sceneList().length>=MAX_SCENES_PER_ACT){
+    setCaption("","這一幕最多6個場景——先刪除一個場景，才能再複製。",true);
+    return;
+  }
   stopPlay();
   var copy=clone(curScene());
   copy.name=(curScene().name+"・複本").slice(0,16);
@@ -1424,13 +1465,16 @@ var THOUGHT_KEY="huxinting-thoughts-v1";
 var thoughts=[[],[],[]];
 try{
   var saved=JSON.parse(window.localStorage.getItem(THOUGHT_KEY)||"null");
-  if(saved&&saved.length===3)thoughts=saved.map(function(a){return Array.isArray(a)?a:[];});
+  if(saved&&saved.length===3)thoughts=saved.map(function(a){return limitIdeas(a);});
 }catch(e){/* 儲存不可用時改用記憶體 */}
 function saveThoughts(){
   try{window.localStorage.setItem(THOUGHT_KEY,JSON.stringify(thoughts));}catch(e){}
 }
 function renderThoughts(){
   var list=thoughts[state.act]||[];
+  var atThoughtLimit=list.length>=MAX_THOUGHTS_PER_ACT;
+  $("btnAddThought").disabled=atThoughtLimit;
+  $("thoughtLimit").hidden=!atThoughtLimit;
   var ul=$("thoughtList");ul.innerHTML="";
   $("thoughtEmpty").style.display=list.length?"none":"";
   list.forEach(function(t,i){
@@ -1457,6 +1501,10 @@ function renderThoughts(){
 function addThought(){
   var text=$("thoughtInput").value.trim();
   if(!text){$("thoughtInput").focus();return;}
+  if((thoughts[state.act]||[]).length>=MAX_THOUGHTS_PER_ACT){
+    $("thoughtLimit").hidden=false;
+    return;
+  }
   if(!validateIdentity(true))return; /* 想法連同姓名班級座號存檔，先填身分 */
   thoughts[state.act].push({name:identityLabel(getIdentity()),text:text});
   saveThoughts();renderThoughts();
@@ -1671,6 +1719,7 @@ $("btnClearNo").addEventListener("click",function(){
 });
 $("lineInput").addEventListener("input",function(){
   if(!state.selected)return;
+  if(this.value.length>MAX_LINE_LENGTH)this.value=this.value.slice(0,MAX_LINE_LENGTH);
   cur()[state.selected].line=this.value;
   updateChar(state.selected);
 });
@@ -1770,7 +1819,9 @@ function validateIdentity(focusFirst){
 
 /* ---- 作品序列化／還原 ---- */
 function serializeWork(){
-  return {actScenes:clone(state.actScenes),sceneIdx:state.sceneIdx.slice(),
+  return {actScenes:state.actScenes.map(function(scenes){
+      return clone(limitScenesPerAct(scenes));
+    }),sceneIdx:state.sceneIdx.slice(),
     sceneSeq:state.sceneSeq.slice(),act:state.act};
 }
 function snapshotString(){
@@ -1794,6 +1845,8 @@ function sanitizeScene(sc,act,i){
     var merged=Object.assign(base,saved);
     merged.emos=Array.isArray(merged.emos)
       ? merged.emos.filter(function(e){return EMOTIONS.some(function(x){return x.id===e;});}) : [];
+    merged.line=(typeof merged.line==="string")
+      ? merged.line.slice(0,MAX_LINE_LENGTH) : "";
     chars[id]=merged;
   });
   var castArr=(Array.isArray(sc.cast)?sc.cast:[]).filter(function(e){
@@ -1811,10 +1864,13 @@ function sanitizeScene(sc,act,i){
 function applyWork(work,ideas){
   stopPlay();
   work=(work&&typeof work==="object")?work:{};
+  var truncated=[false,false,false];
   state.actScenes=ACTS.map(function(a,i){
-    var scenes=(work.actScenes&&Array.isArray(work.actScenes[i])&&work.actScenes[i].length)
+    var raw=(work.actScenes&&Array.isArray(work.actScenes[i])&&work.actScenes[i].length)
       ? work.actScenes[i] : [newScene(i,"場景1")];
-    return scenes.map(function(sc,j){return sanitizeScene(sc,i,j);});
+    truncated[i]=raw.length>MAX_SCENES_PER_ACT;
+    /* 舊作品場景超過上限就截斷（有人的優先），不再讓221個場景拖垮畫面與存檔 */
+    return limitScenesPerAct(raw).map(function(sc,j){return sanitizeScene(sc,i,j);});
   });
   state.sceneIdx=ACTS.map(function(a,i){
     var v=work.sceneIdx&&work.sceneIdx[i];
@@ -1822,14 +1878,15 @@ function applyWork(work,ideas){
   });
   state.sceneSeq=ACTS.map(function(a,i){
     var v=work.sceneSeq&&work.sceneSeq[i];
+    if(truncated[i])return state.actScenes[i].length; /* 截斷後場景編號重新起算 */
     return Math.max(state.actScenes[i].length,isFinite(v)?v:1);
   });
   state.act=Math.max(0,Math.min(2,isFinite(work.act)?work.act:0));
   state.selected=null;state.showAll=false;
   thoughts=[0,1,2].map(function(i){
     var arr=(ideas&&Array.isArray(ideas[i]))?ideas[i]:[];
-    return arr.filter(function(t){return t&&typeof t.text==="string"&&t.text.trim();})
-      .map(function(t){return {name:typeof t.name==="string"?t.name:"",text:t.text};});
+    return limitIdeas(arr.filter(function(t){return t&&typeof t.text==="string"&&t.text.trim();})
+      .map(function(t){return {name:typeof t.name==="string"?t.name:"",text:t.text.slice(0,300)};}));
   });
   saveThoughts();
   gotoAct(state.act);
@@ -1849,7 +1906,7 @@ function resetWorkEmpty(){
 function buildPayload(){
   /* 送出前正規化：座號 01 以 1 送出，與試算表存的數字 1 對得起來，不再重複新增列 */
   return {action:"save",student:normalizeIdentity(getIdentity()),work:serializeWork(),
-    ideas:clone(thoughts),updatedAt:new Date().toISOString()};
+    ideas:clone(thoughts).map(limitIdeas),updatedAt:new Date().toISOString()};
 }
 function saveLocalNow(){
   var payload=buildPayload(), id=payload.student;
@@ -2007,7 +2064,8 @@ function displayScenesOf(item){
   var out=[];
   var work=item.work||{};
   (work.actScenes||[]).forEach(function(scenes,act){
-    (scenes||[]).forEach(function(sc){
+    /* 展示同樣每幕只播最多6個場景（有人的優先），舊的221場景不會輪播到天荒地老 */
+    limitScenesPerAct(scenes||[]).forEach(function(sc){
       if(sc&&sc.cast&&sc.cast.length)out.push({act:act,scene:sc});
     });
   });
@@ -2127,9 +2185,9 @@ function renderDisplay(){
   }).join("");
   var ideas=[];
   (item.ideas||[]).forEach(function(arr,act){
-    (arr||[]).forEach(function(t){
+    limitIdeas(arr).forEach(function(t){
       if(t&&t.text)ideas.push('<li><span class="d-act">'+ACT_NO[act]+"「"+ACTS[act].title+'」</span><br>'
-        +esc(t.text)+'</li>');
+        +esc(String(t.text).slice(0,300))+'</li>');
     });
   });
   body.innerHTML='<section class="display-stage"><svg viewBox="0 0 960 562" role="img" aria-label="'
