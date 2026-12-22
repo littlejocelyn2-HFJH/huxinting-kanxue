@@ -333,6 +333,54 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
 .fb-list p{margin:4px 0;font-size:16.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
 .fb-list p b{color:var(--teal)}
 
+/* 我的人物情緒歷程（只整理呈現學生已設定的資料，不分析、不改寫） */
+.btn-journey{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);
+  font-size:19px;font-weight:700;padding:10px 22px}
+.btn-journey:hover{border-color:var(--teal);filter:brightness(1.08)}
+body.journey-open{overflow:hidden}
+.journey-overlay{position:fixed;inset:0;z-index:110;background:var(--bg);color:var(--ink);
+  overflow-y:auto;padding:20px clamp(14px,3vw,40px) 44px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.journey-overlay[hidden]{display:none}
+.journey-inner{max-width:980px;margin:0 auto}
+.journey-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+.journey-title{margin:0;font-size:clamp(32px,5vw,48px);letter-spacing:.06em;font-weight:700;line-height:1.25}
+.journey-sub{color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.7;margin:8px 0 0;max-width:42em}
+.journey-who{display:inline-block;margin-top:12px;border:1px solid var(--line);border-radius:999px;
+  padding:6px 16px;background:var(--panel);font-size:16px;font-weight:700}
+.journey-close{margin-left:auto;font-size:18px;font-weight:700;padding:10px 22px}
+.journey-act{margin-top:30px}
+.journey-act-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
+.journey-act-head h3{margin:0;font-size:clamp(23px,3vw,29px);letter-spacing:.06em}
+.journey-act-head .act-no{color:var(--red);margin-right:10px}
+.journey-act-head .act-count{color:var(--muted);font-size:15.5px}
+.journey-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.journey-cards{grid-template-columns:1fr}}
+.journey-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:18px 20px}
+.journey-card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.journey-card-head .j-no{flex:none;background:var(--red);color:#fff7f2;border-radius:999px;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px}
+.journey-card-head .j-name{font-size:29px;font-weight:700;letter-spacing:.06em;line-height:1.2}
+.journey-fields{margin:0}
+.journey-fields dt{font-size:14.5px;letter-spacing:.26em;color:var(--muted);font-weight:700;margin-top:14px}
+.journey-fields dd{margin:4px 0 0;font-size:19px;line-height:1.65;word-break:break-word}
+.journey-fields dd.j-line{white-space:pre-wrap}
+.journey-emo-chip{display:inline-block;background:var(--panel2);border:1px solid var(--gold);
+  color:var(--red);font-weight:800;border-radius:999px;padding:3px 14px;margin:2px 0;font-size:19px}
+.journey-emo-arrow{color:var(--muted);font-weight:700;margin:0 6px}
+.journey-unset{color:var(--muted)}
+.journey-empty{background:var(--panel);border:2px dashed var(--gold);border-radius:16px;
+  padding:22px;text-align:center;color:var(--muted);font-size:18px;line-height:1.7}
+.journey-foot{margin-top:38px;text-align:center}
+.btn-continue{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);
+  font-size:22px;font-weight:800;letter-spacing:.05em;padding:16px 40px;min-height:60px;border-radius:14px}
+.btn-continue:hover{border-color:var(--teal);filter:brightness(1.08)}
+.journey-continue-msg{margin:16px auto 0;max-width:36em;padding:14px 20px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--gold);font-size:18px;font-weight:700;line-height:1.65}
+.journey-back-row{margin-top:18px}
+
 /* ===== SVG characters ===== */
 .char{cursor:grab;touch-action:none}
 .char.dragging{cursor:grabbing;filter:drop-shadow(0 12px 10px rgba(29,42,48,.35))}
@@ -430,7 +478,7 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
     </div>
     <div class="steps" aria-hidden="true">
       <span><b>1</b>填姓名班級座號</span><span><b>2</b>拉人物進場</span>
-      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span><span><b>5</b>按「完成送出」</span><span><b>6</b>同學互評</span>
+      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span><span><b>5</b>按「完成送出」</span><span><b>6</b>人物情緒歷程</span><span><b>7</b>同學互評</span>
     </div>
   </header>
 
@@ -450,6 +498,7 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
       </label>
       <div class="identity-btns">
         <button class="btn-submit" id="btnSubmit">✓ 完成送出</button>
+        <button class="btn-journey" id="btnJourney">我的人物情緒歷程</button>
         <button id="btnLoadWork">載入我的作品</button>
         <button class="btn-display" id="btnDisplay">展示屏幕</button>
         <button id="btnNewClass" class="teacher-only" hidden>開始新一班</button>
@@ -517,6 +566,27 @@ POST JSON {action:'feedback-list', key:老師密碼}
         </div>
       </div>
       <div id="displayBody"></div>
+    </div>
+  </div>
+
+  <div class="journey-overlay" id="journeyOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
+    <div class="journey-inner">
+      <div class="journey-head">
+        <div>
+          <h2 class="journey-title serif" id="journeyTitle">我的人物情緒歷程</h2>
+          <p class="journey-sub">這裡依故事順序，整理你在三幕動畫裡已經設定的人物、情緒、動作與對話，不用重新輸入，也不會改動你的作品。</p>
+          <span class="journey-who" id="journeyWho">目前編輯中的作品</span>
+        </div>
+        <button class="journey-close" id="btnJourneyClose">← 返回動畫編輯</button>
+      </div>
+      <div id="journeyBody"></div>
+      <div class="journey-foot">
+        <button class="btn-continue" id="btnContinueExplore">繼續探索人物心情</button>
+        <p class="journey-continue-msg" id="journeyContinueMsg" role="status" hidden></p>
+        <div class="journey-back-row">
+          <button id="btnJourneyBack">← 返回動畫編輯</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -731,7 +801,7 @@ POST JSON {action:'feedback-list', key:老師密碼}
     <h2 class="serif">原文全文</h2>
     <p class="serif" id="fullText"></p>
   </section>
-  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。做完按上方紅色「完成送出」，看到「已送出！老師收到了」就是交出去了；送出後再改動會繼續自動存檔，也可以再按一次送出。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。做完作品到下方「同學互評」：選一位同學預覽或播放他的作品，給表情情緒、台詞、場景三項 1–5 分，再寫最喜歡的地方（至少10字）、學到了什麼與一個建議，按「送出回饋」送到老師那裡；同一位同學再評一次會更新舊回饋。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。做完按上方紅色「完成送出」，看到「已送出！老師收到了」就是交出去了；送出後再改動會繼續自動存檔，也可以再按一次送出。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。按上方「我的人物情緒歷程」，可以依第一幕到第三幕、場景順序與出場順序，查看自己已設定的人物、所在場景、情緒、動作與對話（未設定的會顯示「尚未設定」）；這頁只整理呈現，不會改動作品，底部「繼續探索人物心情」是後續活動入口（即將開放）。做完作品到下方「同學互評」：選一位同學預覽或播放他的作品，給表情情緒、台詞、場景三項 1–5 分，再寫最喜歡的地方（至少10字）、學到了什麼與一個建議，按「送出回饋」送到老師那裡；同一位同學再評一次會更新舊回饋。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
 </div>
 
 <script>
@@ -3009,6 +3079,148 @@ function initPeerReview(isTeacher,isDisplay){
   }
   if(!isDisplay)loadFbTargets(); /* 展示模式不需名單，避免多打雲端 */
 }
+
+/* ---- 我的人物情緒歷程：只讀目前作品狀態整理呈現 ----
+   依第一幕→第二幕→第三幕、每幕場景順序、每場景出場順序（cast 順序）列出
+   場上人物；情緒保留學生原本選擇的文字與順序，動作與對話照原設定呈現，
+   未設定一律顯示「尚未設定」。不分析、不判定、不生成新情緒，
+   不另存一份、不覆蓋作品；雲端載入或本機編輯中的狀態都能直接讀。 */
+function journeyField(dl,label){
+  var dt=document.createElement("dt");dt.textContent=label;
+  var dd=document.createElement("dd");
+  dl.appendChild(dt);dl.appendChild(dd);
+  return dd;
+}
+function journeyUnset(dd){
+  var span=document.createElement("span");
+  span.className="journey-unset";span.textContent="尚未設定";
+  dd.appendChild(span);
+}
+function renderJourney(){
+  var id=getIdentity();
+  $("journeyWho").textContent=
+    (identityComplete(id)&&(!currentOwnerKey||identityKey(id)===currentOwnerKey))
+      ? identityLabel(id)+" 的作品"
+      : "目前編輯中的作品";
+  var body=$("journeyBody");
+  body.innerHTML="";
+  var seq=0;
+  ACTS.forEach(function(act,actIdx){
+    var section=document.createElement("section");
+    section.className="journey-act";
+    section.setAttribute("aria-label",ACT_NO[actIdx]+"「"+act.title+"」的人物情緒歷程");
+    var scenes=limitScenesPerAct(state.actScenes[actIdx]||[]);
+    var castCount=0;
+    scenes.forEach(function(sc){
+      var seen={};
+      (Array.isArray(sc.cast)?sc.cast:[]).forEach(function(entry){
+        if(entry&&CHAR_ORDER.indexOf(entry.id)>=0&&!seen[entry.id]){
+          seen[entry.id]=1;castCount++;
+        }
+      });
+    });
+    var head=document.createElement("div");head.className="journey-act-head";
+    var h3=document.createElement("h3");h3.className="serif";
+    var no=document.createElement("span");no.className="act-no";no.textContent=ACT_NO[actIdx];
+    h3.appendChild(no);h3.appendChild(document.createTextNode(act.title));
+    head.appendChild(h3);
+    if(castCount){
+      var count=document.createElement("span");count.className="act-count";
+      count.textContent="共 "+castCount+" 位人物";
+      head.appendChild(count);
+    }
+    section.appendChild(head);
+    if(!castCount){
+      var empty=document.createElement("div");empty.className="journey-empty";
+      empty.textContent="這一幕尚無人物。回到動畫編輯，把人物拉進場景後，這裡就會依序整理出來。";
+      section.appendChild(empty);
+      body.appendChild(section);
+      return;
+    }
+    var cards=document.createElement("div");cards.className="journey-cards";
+    scenes.forEach(function(sc,sceneIdx){
+      var seen={};
+      (Array.isArray(sc.cast)?sc.cast:[]).forEach(function(entry){
+        if(!entry||CHAR_ORDER.indexOf(entry.id)<0||seen[entry.id])return;
+        seen[entry.id]=1;
+        var charId=entry.id;
+        var st=(sc.chars&&sc.chars[charId])||{};
+        seq++;
+        var card=document.createElement("article");card.className="journey-card";
+        var cardHead=document.createElement("div");cardHead.className="journey-card-head";
+        var badge=document.createElement("span");badge.className="j-no";
+        badge.textContent=String(seq);
+        var name=document.createElement("span");name.className="j-name serif";
+        name.textContent=CHARS[charId].name;
+        cardHead.appendChild(badge);cardHead.appendChild(name);
+        card.appendChild(cardHead);
+        var dl=document.createElement("dl");dl.className="journey-fields";
+        var sceneName=(typeof sc.name==="string"&&sc.name.trim())
+          ? sc.name : ("場景"+(sceneIdx+1));
+        journeyField(dl,"所在場景").textContent=
+          ACT_NO[actIdx]+"「"+act.title+"」・"+sceneName;
+        var emoDD=journeyField(dl,"情緒");
+        var emoList=emosOf(st).filter(function(eid){
+          return EMOTIONS.some(function(x){return x.id===eid;});
+        });
+        if(!emoList.length){
+          journeyUnset(emoDD);
+        }else{
+          emoList.forEach(function(eid,i){
+            if(i){
+              var arrow=document.createElement("span");
+              arrow.className="journey-emo-arrow";arrow.textContent="→";
+              arrow.setAttribute("aria-hidden","true");
+              emoDD.appendChild(arrow);
+            }
+            var chip=document.createElement("span");
+            chip.className="journey-emo-chip";chip.textContent=emoOf(eid).label;
+            emoDD.appendChild(chip);
+          });
+        }
+        var actDD=journeyField(dl,"動作");
+        var actionText=actLabel(st.act);
+        if(actionText)actDD.textContent=actionText;else journeyUnset(actDD);
+        var lineDD=journeyField(dl,"對話");
+        lineDD.className="j-line";
+        if(typeof st.line==="string"&&st.line.trim()){
+          lineDD.textContent=st.line; /* 原台詞照原樣呈現，不改寫 */
+        }else{
+          journeyUnset(lineDD);
+        }
+        card.appendChild(dl);
+        cards.appendChild(card);
+      });
+    });
+    section.appendChild(cards);
+    body.appendChild(section);
+  });
+}
+function openJourney(){
+  stopPlay(); /* 停下播放再看歷程，作品資料不受影響 */
+  renderJourney(); /* 每次開啟都即時讀目前作品狀態 */
+  $("journeyContinueMsg").hidden=true;
+  $("journeyOverlay").hidden=false;
+  $("journeyOverlay").scrollTop=0;
+  document.body.classList.add("journey-open");
+  $("btnJourneyClose").focus();
+}
+function closeJourney(){
+  $("journeyOverlay").hidden=true;
+  document.body.classList.remove("journey-open");
+  $("btnJourney").focus();
+}
+$("btnJourney").addEventListener("click",openJourney);
+$("btnJourneyClose").addEventListener("click",closeJourney);
+$("btnJourneyBack").addEventListener("click",closeJourney);
+$("btnContinueExplore").addEventListener("click",function(){
+  var msg=$("journeyContinueMsg");
+  msg.textContent="「繼續探索人物心情」即將開放，敬請期待。";
+  msg.hidden=false;
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("journeyOverlay").hidden)closeJourney();
+});
 
 /* ---- 初始化身分／端點／事件 ---- */
 function initCloud(){
