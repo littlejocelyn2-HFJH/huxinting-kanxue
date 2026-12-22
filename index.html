@@ -1,0 +1,2315 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>湖心亭看雪角色動畫</title>
+<style>
+:root{
+  --bg:#e9e4d8; --panel:#f6f2e9; --panel2:#efe9db; --ink:#1d2a30; --muted:#5c6a6e;
+  --line:#c9c0ab; --teal:#2e4a4f; --teal-ink:#f2f5f3; --red:#9c3a2b; --red-ink:#fff7f2;
+  --gold:#8a6d3b; --btn:#fffdf7; --btn-ink:#24343a; --shadow:0 10px 30px rgba(29,42,48,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f171c; --panel:#18242b; --panel2:#1e2d35; --ink:#eef2ee; --muted:#a9b8b4;
+    --line:#33454e; --teal:#7fb0ad; --teal-ink:#0f1d20; --red:#c65a45; --red-ink:#fff4ee;
+    --gold:#c9a45c; --btn:#22333c; --btn-ink:#e8efec; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU","Microsoft JhengHei",serif}
+.wrap{max-width:1440px;margin:0 auto;padding:18px clamp(12px,2.5vw,34px) 40px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 26px;margin-bottom:14px}
+h1{margin:0;font-size:clamp(30px,4.4vw,52px);letter-spacing:.06em;font-weight:700}
+h1 .seal{display:inline-block;vertical-align:.35em;margin-left:.35em;background:var(--red);color:#fff7f2;
+  font-size:.34em;letter-spacing:.18em;padding:.32em .5em .32em .68em;border-radius:4px;font-weight:600}
+.sub{color:var(--muted);font-size:clamp(15px,1.6vw,19px);margin:0 0 6px}
+.steps{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;font-size:15px;color:var(--muted)}
+.steps span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+.steps b{color:var(--red);font-weight:700;margin-right:4px}
+
+/* act tabs + transport */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);
+  background:var(--btn);color:var(--btn-ink);padding:8px 18px;font-size:17px;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--teal)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab{font-size:19px;padding:10px 22px;text-align:left;line-height:1.25}
+.tab small{display:block;font-size:13px;color:var(--muted);letter-spacing:.08em}
+.tab[aria-selected="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.75}
+.transport{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn-play{background:var(--red);color:var(--red-ink);border-color:var(--red);font-size:19px;font-weight:700;padding:10px 26px}
+.btn-play:hover{border-color:var(--red);filter:brightness(1.08)}
+
+/* 場景列：每幕可自行增加場景 */
+.scene-bar{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:12px 16px;margin-bottom:14px}
+.scene-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scene-label{font-weight:700;letter-spacing:.2em;font-size:17px;color:var(--muted)}
+.scene-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.scene-tab{font-size:18px;padding:8px 20px;border-radius:999px;min-height:46px}
+.scene-tab[aria-selected="true"]{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700}
+.btn-add-scene{border-style:dashed;border-color:var(--gold);color:var(--gold);font-weight:700;font-size:17px}
+.scene-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
+.scene-tools label{font-size:16px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.scene-name-input{font:inherit;font-size:18px;font-weight:700;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);width:190px;min-height:46px}
+.scene-name-input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.scene-tools button{font-size:16px;min-height:46px;padding:7px 16px}
+.btn-del-scene{color:var(--red)}
+.btn-del-scene:disabled{opacity:.42;cursor:not-allowed}
+.bg-label{font-size:16px;color:var(--muted);letter-spacing:.14em;margin-left:6px}
+.bg-opts{display:flex;flex-wrap:wrap;gap:8px}
+.bg-opt{font-size:16.5px;min-height:46px;padding:7px 16px}
+.bg-opt[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:700}
+.scene-hint{color:var(--muted);font-size:14.5px;margin:10px 0 0;line-height:1.6}
+.caption .scene-cap{flex:none;font-size:.78em;font-weight:700;color:var(--red);
+  border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--panel2)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media (max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1021px){.stage-card{position:sticky;top:14px}}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.stage{position:relative;line-height:0}
+.stage svg{width:100%;height:auto;display:block}
+.caption{display:flex;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);
+  min-height:64px;font-size:clamp(17px,2vw,22px);line-height:1.5}
+.caption .who{flex:none;background:var(--teal);color:var(--teal-ink);border-radius:8px;padding:4px 14px;font-weight:700;font-size:.85em}
+.caption .hint{color:var(--muted);font-size:.85em}
+.caption .emo-seq-cap{flex:none;font-size:.78em;font-weight:700;color:var(--gold);
+  border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--panel2)}
+.stage.drop-target{outline:4px dashed var(--gold);outline-offset:-8px}
+.empty-hint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  pointer-events:none;text-align:center;background:var(--panel);color:var(--ink);
+  border:2px dashed var(--gold);border-radius:16px;padding:16px 30px;line-height:1.5;
+  box-shadow:var(--shadow);max-width:88%}
+.empty-hint .big{display:block;font-size:clamp(21px,3vw,30px);font-weight:700;letter-spacing:.06em}
+.empty-hint .small{display:block;color:var(--muted);font-size:clamp(14px,1.8vw,17px);margin-top:4px}
+
+/* 人物區（拖拉進場） */
+.tray{border-top:1px solid var(--line);background:var(--panel2);padding:12px 16px 14px}
+.tray.drop-remove{outline:4px dashed var(--red);outline-offset:-7px}
+.tray-head{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:10px}
+.tray-head h2{margin:0;font-size:19px;letter-spacing:.14em}
+.tray-head p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.tray-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:640px){.tray-cards{grid-template-columns:repeat(2,1fr)}}
+.tray-card{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px 10px;
+  border-radius:12px;background:var(--btn);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.tray-card:active{cursor:grabbing}
+.tray-card svg{height:80px;width:auto;max-width:100%;pointer-events:none}
+.tray-card .t-name{font-weight:700;font-size:17px;letter-spacing:.1em;pointer-events:none}
+.tray-card .t-status{font-size:13.5px;color:var(--muted);pointer-events:none}
+.tray-card .sel-frame,.tray-card .ring,.tray-card .cup,.tray-card .hand-stove,
+.ghost .sel-frame,.ghost .ring,.ghost .cup,.ghost .hand-stove{opacity:0}
+.tray-card.in-cast{opacity:.52;cursor:pointer;border-style:dashed}
+.tray-card.in-cast .t-status{color:var(--red);font-weight:700}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-68%);text-align:center;
+  filter:drop-shadow(0 14px 14px rgba(29,42,48,.35))}
+.ghost svg{height:158px;width:auto;display:block;margin:0 auto}
+.ghost .g-name{display:inline-block;background:#1d2a30;color:#f4f1e8;border-radius:8px;
+  padding:2px 14px;font-weight:700;font-size:16px;letter-spacing:.1em}
+.btn-remove{margin-left:auto;color:var(--red);font-size:15.5px;min-height:40px;padding:5px 16px}
+.opt:disabled,textarea:disabled,.line-row button:disabled{opacity:.42;cursor:not-allowed}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h2{margin:0 0 10px;font-size:20px;letter-spacing:.1em}
+.card h2 .no{color:var(--red);margin-right:8px}
+.segment{font-size:clamp(19px,2vw,23px);line-height:1.95;letter-spacing:.03em;margin:0}
+.question{font-size:20px;line-height:1.7;margin:0 0 14px}
+.thought-name{width:100%;font:inherit;font-size:18px;padding:10px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);margin-bottom:8px;min-height:48px}
+.thought-name:focus-visible,.thought-input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.thought-input{min-height:84px;font-size:20px}
+.thought-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.btn-add{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700;font-size:18px;padding:10px 24px}
+.btn-clear-thoughts{margin-left:auto;font-size:15.5px;color:var(--muted)}
+.confirm-row{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16.5px}
+.confirm-row.show{display:flex}
+.confirm-row .btn-danger{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700}
+.thought-empty{color:var(--muted);font-size:17px;margin:14px 0 0;line-height:1.7}
+.thought-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.thought-list li{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.thought-list .t-no{flex:none;background:var(--teal);color:var(--teal-ink);border-radius:999px;
+  min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin-top:2px}
+.thought-list .t-body{flex:1;min-width:0}
+.thought-list .t-who{font-weight:700;color:var(--red);font-size:16.5px;margin-bottom:2px}
+.thought-list .t-text{font-size:20px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.thought-list .t-del{flex:none;min-height:38px;min-width:38px;padding:4px 10px;font-size:16px;color:var(--muted);border-radius:8px}
+.storage-note{color:var(--muted);font-size:14.5px;line-height:1.6;margin:12px 0 0}
+
+/* editor */
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border-radius:999px;padding:7px 16px;font-size:16.5px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:700}
+.sel-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.sel-name{font-size:30px;font-weight:700;letter-spacing:.05em}
+.sel-desc{color:var(--muted);font-size:15.5px}
+.group-label{font-size:15px;letter-spacing:.28em;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;min-height:44px;padding:8px 16px;font-size:17px;border-radius:10px}
+.opt[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:700}
+.opt.stop[aria-pressed="true"]{background:var(--muted);border-color:var(--muted);color:#fff}
+.opt .badge{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:999px;
+  background:var(--red);color:#fff7f2;font-size:14px;font-weight:700;display:none;
+  align-items:center;justify-content:center;border:2px solid var(--panel);line-height:1}
+.opt .badge.show{display:flex}
+.group-label .sub-note{letter-spacing:.02em;font-weight:400;text-transform:none}
+.emo-seq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:16.5px;line-height:1.6}
+.emo-seq .seq-text{font-weight:700;color:var(--red)}
+.emo-seq .seq-none{color:var(--muted)}
+.btn-clear-emo{font-size:14.5px;min-height:38px;padding:4px 14px;color:var(--muted)}
+textarea{width:100%;font:inherit;font-size:19px;line-height:1.6;padding:12px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);resize:vertical;min-height:76px}
+textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.line-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.line-row button{font-size:15.5px;min-height:42px;padding:6px 16px}
+
+/* full text */
+.fulltext{margin-top:16px}
+.fulltext p{font-size:clamp(19px,2.1vw,25px);line-height:2.15;letter-spacing:.04em;margin:0}
+.fulltext .seg{border-radius:6px;padding:2px 4px;transition:background .3s}
+.fulltext .seg.on{background:color-mix(in srgb,var(--gold) 26%,transparent)}
+footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
+
+/* 學生身分（姓名＋班級＋座號，不用代碼）與雲端存檔 */
+.identity-bar{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:14px 18px;margin-bottom:14px}
+.identity-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.identity-title{font-weight:700;font-size:19px;letter-spacing:.08em;padding-bottom:12px}
+.identity-title small{display:block;font-weight:400;letter-spacing:0;color:var(--muted);font-size:14.5px;margin-top:2px}
+.id-field{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--muted);font-weight:700}
+.id-field input{font:inherit;font-size:19px;font-weight:400;padding:9px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);min-height:50px;width:150px}
+.id-field input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.id-field input.invalid{border-color:var(--red);outline:2px solid var(--red);outline-offset:0}
+.id-field .req{color:var(--red)}
+#idName{width:170px}#idClass{width:130px}#idSeat{width:100px}
+.identity-btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn-display{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);font-weight:700}
+.save-status{margin-left:auto;color:var(--muted);font-size:15.5px;padding-bottom:12px;line-height:1.5}
+.save-status b{color:var(--teal)}
+.settings-panel{margin-top:12px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px}
+.settings-panel h2{margin:0 0 8px;font-size:18px;letter-spacing:.08em}
+.settings-panel p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.65}
+.endpoint-row{display:flex;flex-wrap:wrap;gap:8px}
+.endpoint-row input{flex:1 1 320px;font:inherit;font-size:16px;padding:9px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);min-height:50px;min-width:0}
+.endpoint-row input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.protocol{white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--muted);margin:12px 0 0;
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* 出場順序（播放先後，可上移／下移） */
+.order-wrap{margin-bottom:6px}
+.order-label{font-size:15px;letter-spacing:.28em;color:var(--muted);font-weight:700;margin:4px 0 8px}
+.order-label .sub-note{letter-spacing:.02em;font-weight:400}
+.order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.order-list li{display:flex;align-items:center;gap:8px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:10px;padding:5px 8px 5px 12px}
+.order-list .o-no{flex:none;background:var(--red);color:#fff7f2;border-radius:999px;width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.order-list .o-name{flex:1;font-weight:700;font-size:17px;letter-spacing:.06em}
+.order-list button{min-height:40px;min-width:44px;padding:4px 10px;font-size:15px;border-radius:8px}
+.order-list button:disabled{opacity:.38;cursor:not-allowed}
+.order-empty{color:var(--muted);font-size:15.5px;margin:0;line-height:1.6}
+
+/* 公開展示屏幕 */
+.display-overlay{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);
+  overflow-y:auto;padding:18px clamp(12px,3vw,40px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.display-overlay[hidden]{display:none}
+.display-inner{max-width:1240px;margin:0 auto}
+.display-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.display-student{font-size:clamp(28px,4.5vw,46px);font-weight:700;letter-spacing:.05em;margin:0}
+.display-meta{color:var(--muted);font-size:16px;line-height:1.6}
+.display-controls{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.display-stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden;line-height:0}
+.display-stage svg{width:100%;height:auto;display:block}
+.display-scene-cap{padding:12px 20px;border-top:1px solid var(--line);line-height:1.5;
+  font-size:clamp(17px,2vw,22px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.display-scene-cap .who{background:var(--red);color:var(--red-ink);border-radius:8px;
+  padding:4px 14px;font-weight:700;font-size:.85em}
+.display-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:820px){.display-cols{grid-template-columns:1fr}}
+.display-cols .card h2{margin-bottom:8px}
+.display-lines,.display-ideas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.display-lines li,.display-ideas li{background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;line-height:1.65;font-size:18px}
+.display-lines .d-who{font-weight:700;color:var(--red)}
+.display-lines .d-emo{color:var(--gold);font-weight:700;font-size:15.5px}
+.display-ideas .d-act{font-weight:700;color:var(--teal);font-size:15.5px}
+.display-empty{color:var(--muted);font-size:17px;line-height:1.7;margin:0}
+.display-big-empty{text-align:center;padding:70px 20px}
+.display-big-empty .big{display:block;font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:10px}
+.display-big-empty .small{color:var(--muted);font-size:18px;line-height:1.7}
+
+/* ===== SVG characters ===== */
+.char{cursor:grab;touch-action:none}
+.char.dragging{cursor:grabbing;filter:drop-shadow(0 12px 10px rgba(29,42,48,.35))}
+.char .ring,.char .sel-frame{opacity:0;transition:opacity .2s}
+.char.selected .sel-frame{opacity:1}
+.char.selected .ring{opacity:1}
+.char .name-tag rect{fill:#1d2a30;opacity:.82}
+.char .name-tag text{fill:#f4f1e8;font-size:17px;font-weight:700;letter-spacing:.14em}
+.char.selected .name-tag rect{fill:#9c3a2b;opacity:1}
+.char .emo-tag rect{fill:#f6f2e9;stroke:#8a6d3b;stroke-width:1.4}
+.char .emo-tag text{fill:#5c4632;font-size:15.5px;font-weight:700;letter-spacing:.06em}
+.char .emo-tag text .emo-dim{fill:#a08b6d;font-weight:600}
+.char .emo-tag text .emo-on{fill:#9c3a2b;font-weight:800}
+.char .emo-tag.playing rect{stroke:#9c3a2b;stroke-width:2.6}
+.char .bubble{opacity:0;transition:opacity .25s;pointer-events:none}
+.char .bubble.show{opacity:1}
+.char .bubble rect{fill:#fffdf7;stroke:#2e4a4f;stroke-width:2}
+.char .bubble text{fill:#1d2a30;font-size:19px;font-weight:600;letter-spacing:.03em}
+.char .cup,.char .hand-stove{opacity:0;transition:opacity .2s}
+.char.act-toast .cup{opacity:1}
+.char.act-warm .hand-stove{opacity:1}
+
+.char .head,.char .arm-l,.char .arm-r,.char .body-anim,.char .oar,.char .mouth{transform-box:fill-box}
+.char .head{transform-origin:50% 92%}
+.char .arm-l{transform-origin:89% 2%}
+.char .arm-r{transform-origin:11% 2%}
+.char .body-anim{transform-origin:50% 100%}
+.char .oar{transform-origin:18% 8%}
+.char .mouth{transform-origin:50% 50%}
+
+.stage.playing .char:not(.speaking) .head,
+.stage.playing .char:not(.speaking) .arm-l,
+.stage.playing .char:not(.speaking) .arm-r,
+.stage.playing .char:not(.speaking) .body-anim,
+.stage.playing .char:not(.speaking) .oar,
+.stage.playing .char:not(.speaking) .mouth{animation-play-state:paused}
+
+@keyframes headShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes headNod{0%,100%{transform:rotate(0) translateY(0)}40%{transform:rotate(3deg) translateY(5px)}}
+@keyframes headTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg) translateY(2px)}}
+@keyframes headBack{0%,100%{transform:rotate(0)}45%,70%{transform:rotate(-6deg) translateY(-2px)}}
+@keyframes armToast{0%,100%{transform:rotate(0)}35%,75%{transform:rotate(-128deg)}}
+@keyframes armWave{0%,100%{transform:rotate(-138deg)}50%{transform:rotate(-104deg)}}
+@keyframes armBowL{0%,100%{transform:rotate(0)}35%,75%{transform:rotate(-42deg)}}
+@keyframes armBowR{0%,100%{transform:rotate(0)}35%,75%{transform:rotate(42deg)}}
+@keyframes bodyBow{0%,100%{transform:rotate(0) translateY(0)}35%,75%{transform:rotate(2.5deg) translateY(7px) scaleY(.97)}}
+@keyframes armRowL{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(14deg)}}
+@keyframes armRowR{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-20deg)}}
+@keyframes bodyRock{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg)}}
+@keyframes oarRow{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+@keyframes armWarmL{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(-44deg)}}
+@keyframes armWarmR{0%,100%{transform:rotate(40deg)}50%{transform:rotate(44deg)}}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(1.6px)}75%{transform:translateX(-1.6px)}}
+@keyframes mouthTalk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.9)}}
+@keyframes steamUp{0%{opacity:0;transform:translateY(4px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes snowFall{0%{transform:translate(0,-30px)}100%{transform:translate(-46px,640px)}}
+@keyframes glowPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+
+.char.act-shake .head{animation:headShake 1.15s ease-in-out infinite}
+.char.act-nod .head{animation:headNod 1.3s ease-in-out infinite}
+.char.act-toast .arm-r{animation:armToast 2.2s ease-in-out infinite}
+.char.act-toast .head{animation:headBack 2.2s ease-in-out infinite}
+.char.act-bow .arm-l{animation:armBowL 2.4s ease-in-out infinite}
+.char.act-bow .arm-r{animation:armBowR 2.4s ease-in-out infinite}
+.char.act-bow .body-anim{animation:bodyBow 2.4s ease-in-out infinite}
+.char.act-bow .head{animation:headNod 2.4s ease-in-out infinite}
+.char.act-row .arm-l{animation:armRowL 1.9s ease-in-out infinite}
+.char.act-row .arm-r{animation:armRowR 1.9s ease-in-out infinite}
+.char.act-row .body-anim{animation:bodyRock 1.9s ease-in-out infinite}
+.char.act-row .oar{animation:oarRow 1.9s ease-in-out infinite}
+.char.act-wave .arm-r{animation:armWave .95s ease-in-out infinite}
+.char.act-wave .head{animation:headTilt 1.9s ease-in-out infinite}
+.char.act-warm .arm-l{animation:armWarmL 1.6s ease-in-out infinite}
+.char.act-warm .arm-r{animation:armWarmR 1.6s ease-in-out infinite}
+.char.act-warm .body-anim{animation:shiver .5s linear infinite}
+.char.act-mutter .head{animation:headTilt 1.5s ease-in-out infinite}
+.char.act-mutter .mouth{animation:mouthTalk .42s ease-in-out infinite}
+.steam path{animation:steamUp 2.6s ease-in-out infinite;transform-box:fill-box}
+.steam path:nth-child(2){animation-delay:.85s}
+.steam path:nth-child(3){animation-delay:1.7s}
+.stove-glow{animation:glowPulse 1.8s ease-in-out infinite}
+.snow circle{animation:snowFall linear infinite}
+@media (prefers-reduced-motion:reduce){
+  .char .head,.char .arm-l,.char .arm-r,.char .body-anim,.char .oar,.char .mouth,
+  .steam path,.snow circle,.stove-glow{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="serif">湖心亭看雪<span class="seal">張岱</span></h1>
+      <p class="sub">雪夜西湖，三幕小戲——一幕可以有好幾個場景，人物由你們拉進場來導：表情、情緒、動作、台詞都能改。</p>
+    </div>
+    <div class="steps" aria-hidden="true">
+      <span><b>1</b>填姓名班級座號</span><span><b>2</b>拉人物進場</span>
+      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span>
+    </div>
+  </header>
+
+  <section class="identity-bar" aria-label="學生資料與存檔">
+    <div class="identity-row">
+      <div class="identity-title serif">學生資料
+        <small>不用代碼，輸入姓名、班級、座號就會自動存檔；換電腦輸入相同資料，就能接著做。</small>
+      </div>
+      <label class="id-field"><span>姓名 <span class="req" aria-hidden="true">*</span></span>
+        <input id="idName" type="text" maxlength="20" autocomplete="off" aria-required="true" placeholder="例：王小明">
+      </label>
+      <label class="id-field"><span>班級 <span class="req" aria-hidden="true">*</span></span>
+        <input id="idClass" type="text" maxlength="12" autocomplete="off" aria-required="true" placeholder="例：701">
+      </label>
+      <label class="id-field"><span>座號 <span class="req" aria-hidden="true">*</span></span>
+        <input id="idSeat" type="text" inputmode="numeric" maxlength="10" autocomplete="off" aria-required="true" placeholder="例：12">
+      </label>
+      <div class="identity-btns">
+        <button id="btnLoadWork">載入我的作品</button>
+        <button class="btn-display" id="btnDisplay">展示屏幕</button>
+        <button id="btnNewClass">開始新一班</button>
+        <button id="btnSettings" aria-expanded="false">設定（老師）</button>
+      </div>
+      <p class="save-status" id="saveStatus" role="status">先輸入姓名、班級、座號，作品會自動存檔。</p>
+    </div>
+    <div class="confirm-row" id="newClassConfirm">
+      <span>開始新一班會清空這台電腦上的畫面與想法（雲端已存的作品不會刪），確定嗎？</span>
+      <button class="btn-danger" id="btnNewClassYes">確定清空</button>
+      <button id="btnNewClassNo">取消</button>
+    </div>
+    <div class="settings-panel" id="settingsPanel" hidden>
+      <h2 class="serif">老師設定：雲端端點</h2>
+      <p>已預設老師部署的 Google Apps Script 端點，學生打開就自動連雲端，作品與「想一想」想法會存到你的 Google 試算表，展示屏幕也從雲端讀取，不用再填。如需更換，把新部署網址（https://script.google.com/macros/s/…/exec）貼在這裡儲存；清空儲存則改回本機模式（作品只存這台電腦）。展示用「展示屏幕」按鈕或網址加 ?display=1 進入。</p>
+      <div class="endpoint-row">
+        <input id="endpointInput" type="url" inputmode="url" autocomplete="off"
+          placeholder="https://script.google.com/macros/s/…/exec" aria-label="Apps Script 端點網址">
+        <button id="btnSaveEndpoint">儲存端點</button>
+      </div>
+      <!-- 後端協定（Apps Script 依此實作）：
+        POST JSON {action:'save', student:{name,class,seat}, work:{...}, ideas:[...], updatedAt}
+             以 text/plain 送出避免 CORS preflight，回 {ok:true}
+        GET  ?action=load&class=&seat=&name=  回 {ok:true, work, ideas}
+        GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
+        身分唯一鍵 = 班級＋座號＋姓名 -->
+      <pre class="protocol">後端協定（Apps Script 依此實作，試算表以「班級＋座號＋姓名」為唯一鍵）：
+POST JSON {action:'save', student:{name,class,seat}, work:{...}, ideas:[...], updatedAt}
+     以 text/plain 送出避免 CORS preflight，回 {ok:true}
+GET  ?action=load&amp;class=&amp;seat=&amp;name=  回 {ok:true, work, ideas}
+GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}</pre>
+    </div>
+  </section>
+
+  <div class="display-overlay" id="displayOverlay" hidden role="dialog" aria-label="公開展示屏幕">
+    <div class="display-inner">
+      <div class="display-head">
+        <div>
+          <h2 class="display-student serif" id="displayStudent">展示屏幕</h2>
+          <div class="display-meta" id="displayMeta"></div>
+        </div>
+        <div class="display-controls">
+          <button id="btnDisplayPrev">← 上一位</button>
+          <button id="btnDisplayPause" aria-pressed="false">暫停</button>
+          <button id="btnDisplayNext">下一位 →</button>
+          <button id="btnDisplayRefresh">重新讀取</button>
+          <button id="btnDisplayClose">離開展示</button>
+        </div>
+      </div>
+      <div id="displayBody"></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="場景">
+      <button class="tab" role="tab" data-act="0" aria-selected="true">第一幕<small>獨往湖心亭</small></button>
+      <button class="tab" role="tab" data-act="1" aria-selected="false">第二幕<small>亭上相遇</small></button>
+      <button class="tab" role="tab" data-act="2" aria-selected="false">第三幕<small>下船喃喃</small></button>
+    </div>
+    <div class="transport">
+      <button class="btn-play" id="btnPlay">▶ 播放這一幕</button>
+      <button id="btnPlayScene">▶ 只播目前場景</button>
+      <button id="btnStop" hidden>■ 停止</button>
+      <button id="btnSound" aria-pressed="true">聲音：開</button>
+      <button id="btnReset">✕ 清空本場景</button>
+    </div>
+  </div>
+
+  <section class="scene-bar" aria-label="場景管理：增加、改名、複製、刪除場景與選擇背景">
+    <div class="scene-head">
+      <span class="scene-label">場 景</span>
+      <div class="scene-tabs" id="sceneTabs" role="tablist" aria-label="本幕場景"></div>
+      <button class="btn-add-scene" id="btnAddScene">＋ 增加場景</button>
+    </div>
+    <div class="scene-tools">
+      <label>場景名稱
+        <input class="scene-name-input" id="sceneNameInput" type="text" maxlength="16"
+          aria-label="目前場景名稱，點這裡改名">
+      </label>
+      <button id="btnDupScene">複製場景</button>
+      <button class="btn-del-scene" id="btnDelScene">刪除場景</button>
+      <span class="bg-label">背 景</span>
+      <div class="bg-opts" id="bgOpts" role="group" aria-label="選擇場景背景"></div>
+    </div>
+    <div class="confirm-row" id="delSceneConfirm">
+      <span id="delSceneText">確定刪除這個場景嗎？裡面的人物與設定都會消失。</span>
+      <button class="btn-danger" id="btnDelSceneYes">確定刪除</button>
+      <button id="btnDelSceneNo">取消</button>
+    </div>
+    <p class="scene-hint">一幕不只一個場景：按「＋ 增加場景」開新場景（空舞台，人物自己拉），點場景名稱可以改名（例如「上船」「亭上飲酒」）；複製場景方便接著做連續動作。每個場景的人物、位置、背景各自保留。</p>
+  </section>
+
+  <div class="grid">
+    <section class="stage-card">
+      <div class="stage" id="stage" aria-label="場景舞台，點選人物進行編輯"></div>
+      <div class="caption" id="caption">
+        <span class="hint">舞台是空的——把人物從下方人物區拉進來，再替他換表情、情緒與動作。</span>
+      </div>
+      <section class="tray" id="tray" aria-label="人物區，把人物拉進場景">
+        <div class="tray-head">
+          <h2 class="serif">人物區</h2>
+          <p id="trayHint">把人物往上拉進場景，或點一下加入；場景裡的人物可拖動位置，拖回這裡就移出。</p>
+        </div>
+        <div class="tray-cards" id="trayCards"></div>
+      </section>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2 class="serif"><span class="no" id="segNo">第一幕</span><span id="segTitle">獨往湖心亭</span></h2>
+        <p class="segment serif" id="segment"></p>
+      </section>
+
+      <section class="card" aria-label="角色編輯">
+        <div class="roster" id="roster"></div>
+        <div class="order-wrap">
+          <div class="order-label">出場順序 <span class="sub-note">（播放先後，用上移／下移調整）</span></div>
+          <div id="orderList"></div>
+        </div>
+        <div class="sel-head">
+          <span class="sel-name serif" id="selName"></span>
+          <span class="sel-desc" id="selDesc"></span>
+          <button class="btn-remove" id="btnRemoveChar" hidden>移出這個場景</button>
+        </div>
+        <div class="group-label">表 情</div>
+        <div class="opts" id="exprOpts"></div>
+        <div class="group-label">情 緒 <span class="sub-note">（可複選，依點選先後排順序）</span></div>
+        <div class="opts" id="emoOpts"></div>
+        <div class="emo-seq" id="emoSeq"></div>
+        <div class="group-label">動 作</div>
+        <div class="opts" id="actOpts"></div>
+        <div class="group-label">台 詞（改成你們的詮釋）</div>
+        <textarea id="lineInput" rows="2" maxlength="60" aria-label="角色台詞"></textarea>
+        <div class="line-row">
+          <button id="btnShowAll" aria-pressed="false">顯示全部台詞</button>
+          <button id="btnSpeak">試聽台詞</button>
+          <button id="btnClearLine">清空台詞</button>
+        </div>
+      <p id="voiceHint" hidden style="color:var(--muted);font-size:14.5px;line-height:1.6;margin:10px 0 0"></p>
+      </section>
+
+      <section class="card" aria-label="想一想，蒐集學生想法">
+        <h2 class="serif">想一想</h2>
+        <p class="question" id="question"></p>
+        <textarea class="thought-input" id="thoughtInput" rows="3" maxlength="300"
+          placeholder="把你的想法打在這裡…" aria-label="你的想法"></textarea>
+        <div class="thought-row">
+          <button class="btn-add" id="btnAddThought">加入想法</button>
+          <button class="btn-clear-thoughts" id="btnClearThoughts">清空本幕想法</button>
+        </div>
+        <div class="confirm-row" id="clearConfirm">
+          <span>確定清空本幕全部想法嗎？</span>
+          <button class="btn-danger" id="btnClearYes">確定清空</button>
+          <button id="btnClearNo">取消</button>
+        </div>
+        <p class="thought-empty" id="thoughtEmpty">還沒有想法，寫下第一個吧。</p>
+        <ul class="thought-list" id="thoughtList"></ul>
+        <p class="storage-note">想法會連同上方姓名、班級、座號一起存到老師的 Google 試算表；每一幕各自保留。</p>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card fulltext">
+    <h2 class="serif">原文全文</h2>
+    <p class="serif" id="fullText"></p>
+  </section>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。作品自動存到老師的 Google 試算表（端點已預設，老師可在「設定（老師）」更換）；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。下一班上課前按「開始新一班」清空這台電腦的畫面，已存雲端的作品不會被刪。</footer>
+</div>
+
+<script>
+"use strict";
+/* ================= 資料 ================= */
+var EXPRESSIONS=[
+  {id:"calm",label:"平靜"},{id:"surprise",label:"驚喜"},{id:"laugh",label:"大笑"},
+  {id:"drunk",label:"沉醉"},{id:"helpless",label:"無奈"},{id:"thoughtful",label:"感慨"}
+];
+var EMOTIONS=[
+  {id:"lonely",label:"孤寂",sym:"○"},{id:"joy",label:"欣喜",sym:"✳"},
+  {id:"obsessed",label:"痴迷",sym:"◎"},{id:"astonished",label:"驚訝",sym:"！"},
+  {id:"warm",label:"溫暖",sym:"≈"},{id:"moved",label:"感慨",sym:"∿"}
+];
+var ACTIONS=[
+  {id:"shake",label:"搖頭"},{id:"nod",label:"點頭"},{id:"toast",label:"舉杯"},
+  {id:"bow",label:"拱手作揖"},{id:"row",label:"划船"},{id:"wave",label:"揮手招呼"},
+  {id:"warm",label:"抱爐取暖"},{id:"mutter",label:"喃喃自語"},{id:"none",label:"停下"}
+];
+var CHARS={
+  zhang:{name:"張岱",desc:"作者本人・擁毳衣爐火，雪夜獨往",robe:"#2e4a4f",robeDark:"#22383d",
+    trim:"#d8d2c2",skin:"#e9c69c",hat:"scholar",fur:true,beard:false},
+  boatman:{name:"舟子",desc:"划船的船夫・最後一句點題",robe:"#5a4a38",robeDark:"#46392b",
+    trim:"#cbb894",skin:"#d9a878",hat:"straw",fur:false,beard:"short"},
+  guests:{name:"金陵客",desc:"兩人鋪氈對坐・見余大喜，拉余同飲（一組編輯）",robe:"#8a4632",robeDark:"#6f3726",
+    trim:"#e6d9c4",skin:"#ecc9a2",hat:"scholar",fur:false,beard:false},
+  guestsMate:{name:"金陵客",desc:"",robe:"#33455e",robeDark:"#27364a",
+    trim:"#d9dee6",skin:"#e3ba8d",hat:"scholar",fur:false,beard:"long"},
+  tongzi:{name:"童子",desc:"燒酒的少年・爐正沸",robe:"#4a5d4f",robeDark:"#3a4a3f",
+    trim:"#d5dcc9",skin:"#f0cfa8",hat:"buns",fur:false,beard:false}
+};
+
+var SEGMENTS=[
+ "崇禎五年十二月，余住西湖。大雪三日，湖中人鳥聲俱絕。是日更定矣，余拏一小舟，擁毳衣爐火，獨往湖心亭看雪。霧凇沆碭，天與雲與山與水，上下一白。湖上影子，惟長堤一痕、湖心亭一點、與余舟一芥、舟中人兩三粒而已。",
+ "到亭上，有兩人鋪氈對坐，一童子燒酒，爐正沸。見余大喜曰：「湖中焉得更有此人！」拉余同飲。余強飲三大白而別。問其姓氏，是金陵人，客此。",
+ "及下船，舟子喃喃曰：「莫說相公痴，更有痴似相公者！」"
+];
+var ACTS=[
+ {title:"獨往湖心亭",segment:SEGMENTS[0],
+  question:"「上下一白」寫出什麼樣的景象？張岱為什麼偏選更定（入夜、人鳥聲俱絕）才去湖心亭？",
+  defaults:{
+    boatman:{expr:"calm",emos:[],act:"row",line:"相公，雪這麼大，還要去湖心亭？"},
+    zhang:{expr:"calm",emos:[],act:"warm",line:"人鳥聲俱絕，正好獨往看雪。"}
+  }},
+ {title:"亭上相遇",segment:SEGMENTS[1],
+  question:"金陵客見到張岱，為什麼「大喜」？張岱「強飲三大白」，看出他什麼心情？",
+  defaults:{
+    zhang:{expr:"calm",emos:[],act:"bow",line:"承蒙相邀，強飲三大白。"},
+    guests:{expr:"calm",emos:[],act:"wave",line:"湖中焉得更有此人！拉余同飲。"},
+    tongzi:{expr:"calm",emos:[],act:"nod",line:"酒正沸，請用。"}
+  }},
+ {title:"下船喃喃",segment:SEGMENTS[2],
+  question:"舟子說的「痴」是什麼意思？「更有痴似相公者」——到底誰更痴？",
+  defaults:{
+    zhang:{expr:"calm",emos:[],act:"wave",line:"三大白下肚，雪也看夠了。"},
+    boatman:{expr:"calm",emos:[],act:"mutter",line:"莫說相公痴，更有痴似相公者！"},
+  }}
+];
+
+/* ================= 表情（眼・眉・嘴） ================= */
+function faceSVG(expr){
+  var ink="#2a2118", sw='stroke="'+ink+'" stroke-width="2.1" fill="none" stroke-linecap="round"';
+  var browL,browR,eyeL,eyeR,mouth,extra="";
+  if(expr==="surprise"){
+    browL='<path d="M-12,-13 Q-7.5,-17 -3,-13" '+sw+'/>';
+    browR='<path d="M3,-13 Q7.5,-17 12,-13" '+sw+'/>';
+    eyeL='<circle cx="-7.5" cy="-3" r="3.1" fill="#fff" stroke="'+ink+'" stroke-width="1.6"/><circle cx="-7.5" cy="-3" r="1.5" fill="'+ink+'"/>';
+    eyeR='<circle cx="7.5" cy="-3" r="3.1" fill="#fff" stroke="'+ink+'" stroke-width="1.6"/><circle cx="7.5" cy="-3" r="1.5" fill="'+ink+'"/>';
+    mouth='<ellipse cx="0" cy="10" rx="3.6" ry="4.6" fill="#6e3527"/>';
+  }else if(expr==="laugh"){
+    browL='<path d="M-12,-12 Q-7.5,-16 -3,-12" '+sw+'/>';
+    browR='<path d="M3,-12 Q7.5,-16 12,-12" '+sw+'/>';
+    eyeL='<path d="M-12,-2 Q-7.5,-7.5 -3,-2" '+sw+'/>';
+    eyeR='<path d="M3,-2 Q7.5,-7.5 12,-2" '+sw+'/>';
+    mouth='<path d="M-8,7 Q0,19 8,7 Q0,10.5 -8,7 Z" fill="#6e3527"/><path d="M-8,7 Q0,10.5 8,7 L6.5,9.5 Q0,12 -6.5,9.5 Z" fill="#fff8ee"/>';
+  }else if(expr==="drunk"){
+    browL='<path d="M-12,-9 Q-7.5,-7 -3,-9" '+sw+'/>';
+    browR='<path d="M3,-9 Q7.5,-7 12,-9" '+sw+'/>';
+    eyeL='<path d="M-12,-3 Q-7.5,0 -3,-3" '+sw+'/>';
+    eyeR='<path d="M3,-3 Q7.5,0 12,-3" '+sw+'/>';
+    mouth='<path d="M-5,10 Q-2.5,12.5 0,10 Q2.5,7.5 5,10" '+sw+'/>';
+    extra='<ellipse cx="-11" cy="6" rx="4.6" ry="2.8" fill="#b45a41" opacity=".38"/>'
+         +'<ellipse cx="11" cy="6" rx="4.6" ry="2.8" fill="#b45a41" opacity=".38"/>';
+  }else if(expr==="helpless"){
+    browL='<path d="M-12,-8 L-3,-12.5" '+sw+'/>';
+    browR='<path d="M3,-12.5 L12,-8" '+sw+'/>';
+    eyeL='<path d="M-12,-3 L-3,-3" '+sw+'/>';
+    eyeR='<path d="M3,-3 L12,-3" '+sw+'/>';
+    mouth='<path d="M-5,12 L5,9.5" '+sw+'/>';
+  }else if(expr==="thoughtful"){
+    browL='<path d="M-12,-13 Q-7.5,-16 -3,-13" '+sw+'/>';
+    browR='<path d="M3,-10 L12,-10" '+sw+'/>';
+    eyeL='<path d="M-12,-4 Q-7.5,-6 -3,-4" '+sw+'/><circle cx="-5.4" cy="-1.6" r="1.6" fill="'+ink+'"/>';
+    eyeR='<path d="M3,-4 Q7.5,-6 12,-4" '+sw+'/><circle cx="9.6" cy="-1.6" r="1.6" fill="'+ink+'"/>';
+    mouth='<path d="M-4.5,11 Q0,9.5 4.5,11" '+sw+'/>';
+  }else{ /* calm */
+    browL='<path d="M-12,-10.5 Q-7.5,-12 -3,-10.5" '+sw+'/>';
+    browR='<path d="M3,-10.5 Q7.5,-12 12,-10.5" '+sw+'/>';
+    eyeL='<path d="M-12,-3.5 Q-7.5,-6 -3,-3.5" '+sw+'/><circle cx="-7.5" cy="-1.8" r="1.6" fill="'+ink+'"/>';
+    eyeR='<path d="M3,-3.5 Q7.5,-6 12,-3.5" '+sw+'/><circle cx="7.5" cy="-1.8" r="1.6" fill="'+ink+'"/>';
+    mouth='<path d="M-4.5,9.5 Q0,12 4.5,9.5" '+sw+'/>';
+  }
+  return extra+browL+browR+eyeL+eyeR+'<path d="M0,1 Q1.6,5 0,6.5" stroke="'+ink+'" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".55"/>'
+    +'<g class="mouth">'+mouth+'</g>';
+}
+
+/* ================= 人物 SVG（成人比例・水墨扁平） ================= */
+function hatSVG(c){
+  if(c.hat==="straw"){
+    return '<path d="M-34,-12 Q0,-30 34,-12 Q0,-4 -34,-12 Z" fill="#b49b62"/>'
+      +'<path d="M-34,-12 Q0,-4 34,-12" fill="none" stroke="#8a7443" stroke-width="2"/>'
+      +'<path d="M-17,-19 Q0,-34 17,-19 Q0,-14 -17,-19 Z" fill="#c3a96e"/>'
+      +'<path d="M-15,-8 Q-13,8 -6,14 M15,-8 Q13,8 6,14" stroke="#8a7443" stroke-width="1.6" fill="none"/>';
+  }
+  if(c.hat==="buns"){
+    return '<path d="M-17,-6 Q-17,-22 0,-22 Q17,-22 17,-6 Q8,-13 0,-13 Q-8,-13 -17,-6 Z" fill="#241d18"/>'
+      +'<circle cx="-15" cy="-20" r="7" fill="#241d18"/><circle cx="15" cy="-20" r="7" fill="#241d18"/>'
+      +'<path d="M-15,-27 Q-11,-31 -7,-27 M7,-27 Q11,-31 15,-27" stroke="#9c3a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  }
+  /* 明代文人巾帽 */
+  return '<path d="M-17,-5 Q-18,-24 0,-25 Q18,-24 17,-5 Q9,-11 0,-11 Q-9,-11 -17,-5 Z" fill="#22282c"/>'
+    +'<path d="M-17,-8 Q-30,-4 -33,6 Q-24,4 -16,0 Z" fill="#22282c"/>'
+    +'<path d="M17,-8 Q30,-4 33,6 Q24,4 16,0 Z" fill="#22282c"/>'
+    +'<rect x="-3.5" y="-27" width="7" height="6" rx="2" fill="#39434a"/>';
+}
+function beardSVG(c){
+  if(c.beard==="long")
+    return '<path d="M-11,8 Q-10,30 0,40 Q10,30 11,8 Q5,15 0,15 Q-5,15 -11,8 Z" fill="#3a332c"/>';
+  if(c.beard==="short")
+    return '<path d="M-12,6 Q-9,20 0,22 Q9,20 12,6 Q6,13 0,13 Q-6,13 -12,6 Z" fill="#4a3d30" opacity=".9"/>';
+  return "";
+}
+function armSVG(side,c,sy){
+  var d=side==="l"?-1:1;
+  var sleeve='M0,0 Q'+(d*20)+',8 '+(d*24)+',34 Q'+(d*25)+',56 '+(d*15)+',72 L'+(d*-3)+',64 Q'+(d*2)+',34 0,10 Z';
+  var cup=side==="r"
+    ? '<g class="cup"><path d="M'+(d*13)+',66 L'+(d*27)+',66 L'+(d*24)+',78 Q'+(d*20)+',81 '+(d*16)+',78 Z" fill="#f4efe2" stroke="#8a6d3b" stroke-width="1.6"/>'
+      +'<ellipse cx="'+(d*20)+'" cy="66" rx="7" ry="2.2" fill="#b45a41"/></g>' : "";
+  return '<g transform="translate('+(d*24)+','+sy+')"><g class="arm-'+side+'">'
+    +'<path d="'+sleeve+'" fill="'+c.robeDark+'" stroke="rgba(18,28,32,.55)" stroke-width="2.2"/>'
+    +'<path d="M'+(d*15)+',72 L'+(d*-3)+',64 L'+(d*-1)+',57 L'+(d*16)+',64 Z" fill="'+c.trim+'" opacity=".85"/>'
+    +'<circle cx="'+(d*13)+'" cy="72" r="7.6" fill="'+c.skin+'" stroke="rgba(18,28,32,.35)" stroke-width="1.4"/>'+cup+'</g></g>';
+}
+function charSVG(id,pose,opts){
+  opts=opts||{};
+  var c=CHARS[opts.variant||id], sit=pose==="sit";
+  var headY=sit?-158:-184, shY=sit?-126:-150;
+  var robe=sit
+    ? 'M-27,'+shY+' Q0,'+(shY-10)+' 27,'+shY+' Q44,-70 58,-8 Q30,4 0,4 Q-30,4 -58,-8 Q-44,-70 -27,'+shY+' Z'
+    : 'M-27,'+shY+' Q0,'+(shY-10)+' 27,'+shY+' Q34,-78 40,-4 Q20,3 0,3 Q-20,3 -40,-4 Q-34,-78 -27,'+shY+' Z';
+  var fur=c.fur
+    ? '<path d="M-30,'+(shY+2)+' Q-34,'+(shY+26)+' -18,'+(shY+34)+' Q-12,'+(shY+24)+' -6,'+(shY+36)
+      +' Q0,'+(shY+26)+' 6,'+(shY+36)+' Q12,'+(shY+24)+' 18,'+(shY+34)+' Q34,'+(shY+26)+' 30,'+(shY+2)
+      +' Q14,'+(shY-12)+' 0,'+(shY-12)+' Q-14,'+(shY-12)+' -30,'+(shY+2)+' Z" fill="#ddd5c3"/>'
+      +'<path d="M-22,'+(shY+16)+' q4,6 0,12 M22,'+(shY+16)+' q-4,6 0,12 M0,'+(shY+20)+' q3,6 0,12" stroke="#b3a98f" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    : "";
+  var collar='<path d="M-15,'+(shY-4)+' L0,'+(shY+30)+' L15,'+(shY-4)+' L8,'+(shY-8)+' L0,'+(shY+16)+' L-8,'+(shY-8)+' Z" fill="'+c.trim+'"/>';
+  var sash=sit?"":'<path d="M-31,-84 Q0,-76 31,-84 L32,-70 Q0,-62 -32,-70 Z" fill="'+c.robeDark+'"/>'
+    +'<path d="M10,-72 L16,-40 L8,-38 L4,-70 Z" fill="'+c.robeDark+'" opacity=".8"/>';
+  var hem=sit
+    ? '<path d="M-52,-14 Q0,-2 52,-14" stroke="'+c.trim+'" stroke-width="3" fill="none" opacity=".7"/>'
+    : '<path d="M-38,-12 Q0,-4 38,-12" stroke="'+c.trim+'" stroke-width="3" fill="none" opacity=".7"/>'
+      +'<ellipse cx="-15" cy="5" rx="11" ry="4.5" fill="#22282c"/><ellipse cx="15" cy="5" rx="11" ry="4.5" fill="#22282c"/>';
+  var oar=id==="boatman"
+    ? '<g class="oar"><path d="M34,-118 L86,26" stroke="#6e5638" stroke-width="6" stroke-linecap="round"/>'
+      +'<path d="M86,26 L98,58 L84,62 L74,34 Z" fill="#7d6540"/></g>' : "";
+  var stove='<g class="hand-stove"><circle cx="0" cy="-66" r="15" fill="#4c4238"/>'
+    +'<circle class="stove-glow" cx="0" cy="-66" r="9" fill="#d98a4a"/>'
+    +'<path d="M-15,-66 Q0,-84 15,-66" stroke="#8a6d3b" stroke-width="3" fill="none"/>'
+    +'<circle cx="-4" cy="-68" r="2.2" fill="#f2c078"/><circle cx="4" cy="-63" r="2" fill="#f2c078"/></g>';
+  var felt=sit?'<ellipse cx="0" cy="6" rx="72" ry="13" fill="#7a4a3a"/><ellipse cx="0" cy="3" rx="72" ry="13" fill="#96604a"/>'
+    +'<path d="M-72,3 Q0,16 72,3" stroke="#d8c9a8" stroke-width="2.4" fill="none" stroke-dasharray="7 6"/>':"";
+  return '<rect class="sel-frame" x="'+(sit?-88:-74)+'" y="'+(headY-44)+'" width="'+(sit?176:148)+'" height="'+(-headY+92)+'" rx="18" fill="none" stroke="#9c3a2b" stroke-width="3.6" stroke-dasharray="12 8"/>'
+    +'<ellipse class="ring" cx="0" cy="8" rx="'+(sit?86:64)+'" ry="16" fill="none" stroke="#9c3a2b" stroke-width="3.4" stroke-dasharray="10 7"/>'
+    +felt
+    +'<g class="body-anim">'
+    + oar
+    + '<path d="'+robe+'" fill="'+c.robe+'"/>'
+    + '<path d="M0,'+(shY+30)+' L0,-6" stroke="'+c.robeDark+'" stroke-width="2.4" opacity=".65"/>'
+    + collar + fur + sash + hem
+    + armSVG("l",c,shY+6) + armSVG("r",c,shY+6)
+    + stove
+    + '<g transform="translate(0,'+headY+')"><g class="head">'
+    +   '<rect x="-6" y="12" width="12" height="14" fill="'+c.skin+'"/>'
+    +   '<circle cx="-16.5" cy="1" r="4.4" fill="'+c.skin+'"/><circle cx="16.5" cy="1" r="4.4" fill="'+c.skin+'"/>'
+    +   '<ellipse cx="0" cy="0" rx="16.5" ry="19.5" fill="'+c.skin+'"/>'
+    +   beardSVG(c)
+    +   '<g class="face"></g>'
+    +   hatSVG(c)
+    + '</g></g></g>'
+    + (opts.primary===false ? "" :
+        '<g class="emo-tag" transform="translate('+(sit?50:42)+','+(headY-6)+')"><rect x="0" y="-15" width="68" height="29" rx="14.5"/><text x="34" y="5" text-anchor="middle"></text></g>'
+        + '<g class="bubble" transform="translate('+(opts.tagDX||0)+','+(headY-58)+')"></g>'
+        + '<g class="name-tag" transform="translate('+(opts.tagDX||0)+',26)"><rect x="-46" y="-15" width="92" height="30" rx="8"/><text y="6" text-anchor="middle">'+CHARS[id].name+'</text></g>');
+}
+
+/* ================= 場景 ================= */
+function mountains(){
+  return '<path d="M0,306 Q70,246 128,204 Q190,252 246,276 Q306,224 356,186 Q420,240 478,270 Q545,222 606,198 Q672,248 736,278 Q800,232 856,208 Q912,252 960,288 L960,600 L0,600 Z" fill="#9db4b8" opacity=".5"/>'
+    +'<path d="M0,346 Q84,292 156,256 Q232,300 306,328 Q384,278 456,246 Q536,298 614,330 Q690,284 764,260 Q862,306 960,340 L960,600 L0,600 Z" fill="#7e9aa0" opacity=".42"/>'
+    +'<path d="M104,228 Q128,204 152,230 Q136,222 126,234 Q116,222 104,228 Z M330,210 Q356,186 382,212 Q364,204 352,216 Q342,204 330,210 Z M832,230 Q856,208 880,232 Q864,224 854,236 Q844,224 832,230 Z" fill="#f4f7f6" opacity=".9"/>';
+}
+function lake(y){
+  var s='<rect x="0" y="'+y+'" width="960" height="'+(600-y)+'" fill="#c3d2d4"/>';
+  var rows=[[70,150],[300,210],[620,170],[130,120],[520,240],[790,140],[40,90],[700,220]];
+  for(var i=0;i<rows.length;i++){
+    var yy=y+26+i*((600-y-40)/rows.length);
+    s+='<path d="M'+rows[i][0]+','+yy+' q'+(rows[i][1]/2)+',7 '+rows[i][1]+',0" stroke="#eef3f2" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"/>';
+  }
+  return s;
+}
+function causeway(){
+  return '<path d="M-20,392 Q300,352 620,378 Q820,394 980,372 L980,398 Q700,424 380,404 Q140,390 -20,414 Z" fill="#e8eeec"/>'
+    +'<path d="M-20,392 Q300,352 620,378 Q820,394 980,372" stroke="#5c6a6e" stroke-width="3" fill="none" opacity=".55"/>'
+    +'<g stroke="#3c4a4e" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8">'
+    +'<path d="M150,378 q-4,-34 -22,-48 M150,378 q2,-36 16,-52 M150,378 q-14,-26 -34,-32"/>'
+    +'<path d="M560,378 q-4,-30 -20,-44 M560,378 q2,-32 15,-46"/>'
+    +'<path d="M880,380 q-3,-28 -18,-40 M880,380 q2,-30 14,-42"/></g>';
+}
+function pavilion(x,y,s,plaque){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="6" rx="118" ry="15" fill="#dfe8e7"/>'
+    +'<rect x="-92" y="-8" width="184" height="12" rx="3" fill="#5c4a3a"/>'
+    +'<g fill="#6e3b2e"><rect x="-84" y="-118" width="11" height="112"/><rect x="73" y="-118" width="11" height="112"/>'
+    +'<rect x="-30" y="-118" width="9" height="112" opacity=".85"/><rect x="21" y="-118" width="9" height="112" opacity=".85"/></g>'
+    +'<path d="M-92,-44 L92,-44 M-92,-22 L92,-22" stroke="#6e3b2e" stroke-width="5"/>'
+    +'<path d="M-70,-44 L-70,-22 M-46,-44 L-46,-22 M46,-44 L46,-22 M70,-44 L70,-22" stroke="#6e3b2e" stroke-width="4"/>'
+    +'<path d="M-128,-118 Q-64,-152 0,-150 Q64,-152 128,-118 Q64,-132 0,-130 Q-64,-132 -128,-118 Z" fill="#2e3d42"/>'
+    +'<path d="M-128,-118 Q-64,-152 0,-150 Q64,-152 128,-118" fill="none" stroke="#f2f5f4" stroke-width="6" stroke-linecap="round"/>'
+    +'<path d="M-62,-150 Q0,-182 62,-150 Q0,-162 -62,-150 Z" fill="#2e3d42"/>'
+    +'<path d="M-62,-150 Q0,-182 62,-150" fill="none" stroke="#f2f5f4" stroke-width="5" stroke-linecap="round"/>'
+    +'<circle cx="0" cy="-176" r="6" fill="#8a6d3b"/>'
+    +(plaque?'<g transform="translate(0,-112)"><rect x="-40" y="-13" width="80" height="26" rx="3" fill="#24343a"/>'
+      +'<text y="6" text-anchor="middle" fill="#e9dfc8" font-size="16" letter-spacing="4">湖心亭</text></g>':"")
+    +'</g>';
+}
+function boat(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M-190,0 Q-170,44 -96,56 L110,56 Q176,42 196,-8 Q120,16 0,16 Q-120,16 -190,0 Z" fill="#4c3d2e"/>'
+    +'<path d="M-190,0 Q-120,16 0,16 Q120,16 196,-8" fill="none" stroke="#2e241a" stroke-width="5"/>'
+    +'<path d="M-150,34 Q0,52 150,30 M-110,48 Q0,60 118,46" stroke="#6e5638" stroke-width="3.4" fill="none" opacity=".8"/>'
+    +'<path d="M-196,-4 Q-206,-26 -192,-34 Q-182,-20 -186,-2 Z M196,-8 Q208,-30 194,-38 Q184,-22 188,-4 Z" fill="#3a2e21"/>'
+    +'<path d="M-160,74 q60,10 130,2 M40,84 q70,8 130,-2" stroke="#eef3f2" stroke-width="4.4" fill="none" stroke-linecap="round" opacity=".8"/>'
+    +'</g>';
+}
+function wineStove(x,y,s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="4" rx="46" ry="9" fill="#3c4a4e" opacity=".28"/>'
+    +'<path d="M-34,2 L-26,-34 L26,-34 L34,2 Z" fill="#4c4238"/>'
+    +'<circle class="stove-glow" cx="0" cy="-16" r="12" fill="#d98a4a"/>'
+    +'<circle cx="-5" cy="-19" r="2.6" fill="#f2c078"/><circle cx="6" cy="-13" r="2.3" fill="#f2c078"/>'
+    +'<path d="M-20,-34 Q-22,-58 0,-60 Q22,-58 20,-34 Z" fill="#6e7a7c"/>'
+    +'<path d="M20,-48 Q38,-52 40,-40 Q30,-36 21,-40 Z" fill="#5c686a"/>'
+    +'<path d="M-14,-58 Q0,-72 14,-58" stroke="#4a5456" stroke-width="4" fill="none"/>'
+    +'<g class="steam" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9">'
+    +'<path d="M-10,-74 q-6,-12 0,-22 q6,-10 0,-20"/><path d="M4,-76 q-6,-12 0,-22 q6,-10 0,-20"/>'
+    +'<path d="M16,-72 q-5,-10 0,-19 q5,-9 0,-17"/></g></g>';
+}
+function snowLayer(){
+  var s='<g class="snow" fill="#ffffff">';
+  var seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<80;i++){
+    var cx=Math.round(rnd()*1000-20), r=(1.6+rnd()*2.8).toFixed(1);
+    var dur=(6+rnd()*7).toFixed(1), delay=(-rnd()*12).toFixed(1);
+    s+='<circle cx="'+cx+'" cy="-20" r="'+r+'" opacity="'+(0.45+rnd()*0.55).toFixed(2)
+      +'" style="animation-duration:'+dur+'s;animation-delay:'+delay+'s"/>';
+  }
+  return s+'</g>';
+}
+var BACKGROUNDS=[
+  {id:"lake",label:"雪夜湖面"},{id:"pavilion",label:"湖心亭上"},
+  {id:"boat",label:"小舟上"},{id:"causeway",label:"長堤雪地"}
+];
+var ACT_DEFAULT_BG=["boat","pavilion","boat"];
+function scenery(bg){
+  var sky='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="#cfdde0"/><stop offset=".55" stop-color="#e7eeee"/><stop offset="1" stop-color="#f2f4f1"/>'
+    +'</linearGradient></defs><rect width="960" height="600" fill="url(#sky)"/>'
+    +'<circle cx="812" cy="92" r="40" fill="#f7f3e4" opacity=".85"/><circle cx="812" cy="92" r="58" fill="#f7f3e4" opacity=".3"/>';
+  if(bg==="pavilion"){
+    return sky+mountains()+lake(400)
+      +'<path d="M0,470 L960,470 L960,600 L0,600 Z" fill="#e9e2d2"/>'
+      +'<path d="M0,470 L960,470" stroke="#b3a98f" stroke-width="4"/>'
+      +'<g fill="#6e3b2e"><rect x="52" y="120" width="26" height="370"/><rect x="882" y="120" width="26" height="370"/></g>'
+      +'<path d="M-30,128 Q240,58 480,62 Q720,58 990,128 Q720,96 480,98 Q240,96 -30,128 Z" fill="#2e3d42"/>'
+      +'<path d="M-30,128 Q240,58 480,62 Q720,58 990,128" fill="none" stroke="#f4f7f6" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M250,64 Q480,6 710,64 Q480,38 250,64 Z" fill="#2e3d42"/>'
+      +'<path d="M250,64 Q480,6 710,64" fill="none" stroke="#f4f7f6" stroke-width="7" stroke-linecap="round"/>'
+      +'<g transform="translate(480,132)"><rect x="-72" y="-20" width="144" height="40" rx="4" fill="#24343a"/>'
+      +'<text y="9" text-anchor="middle" fill="#e9dfc8" font-size="25" letter-spacing="8">湖心亭</text></g>'
+      +'<path d="M78,430 L882,430" stroke="#6e3b2e" stroke-width="7"/>'
+      +wineStove(700,492,1.05);
+  }
+  if(bg==="causeway"){
+    return sky+mountains()+lake(330)
+      +'<path d="M0,428 Q320,398 640,420 Q830,434 960,414 L960,600 L0,600 Z" fill="#eef2f0"/>'
+      +'<path d="M0,428 Q320,398 640,420 Q830,434 960,414" stroke="#9db4b8" stroke-width="4" fill="none"/>'
+      +'<path d="M120,600 Q300,500 470,462 Q660,420 900,428 L960,600 Z" fill="#e2e9e7"/>'
+      +'<path d="M210,560 q90,-34 190,-52 M520,486 q110,-26 220,-30" stroke="#c3d2d4" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +'<g stroke="#3c4a4e" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85">'
+      +'<path d="M128,470 q-6,-58 -34,-84 M128,470 q2,-62 24,-90 M128,470 q-22,-44 -52,-56 M128,470 L128,512"/>'
+      +'<path d="M842,452 q-5,-50 -30,-74 M842,452 q2,-54 21,-78 M842,452 L842,492"/></g>'
+      +'<g fill="#f4f7f6"><ellipse cx="104" cy="392" rx="30" ry="10"/><ellipse cx="152" cy="384" rx="26" ry="9"/>'
+      +'<ellipse cx="820" cy="384" rx="26" ry="9"/><ellipse cx="862" cy="378" rx="22" ry="8"/></g>'
+      +pavilion(560,392,.52,true);
+  }
+  if(bg==="lake"){
+    return sky+mountains()+lake(348)+causeway()+pavilion(782,392,.78,true);
+  }
+  /* boat：小舟上（第一、三幕原本背景） */
+  return sky+mountains()+lake(348)+causeway()
+    +pavilion(760,398,1.0,true)
+    +boat(378,470,1.06);
+}
+
+/* ================= 狀態與渲染 ================= */
+var CHAR_ORDER=["zhang","boatman","guests","tongzi"];
+/* 人物被拉進非原文幕次時的預設演出 */
+var FALLBACK={
+  zhang:{expr:"calm",emos:[],act:"bow",line:"承蒙相邀，強飲三大白。"},
+  boatman:{expr:"calm",emos:[],act:"mutter",line:"莫說相公痴，更有痴似相公者！"},
+  guests:{expr:"calm",emos:[],act:"wave",line:"湖中焉得更有此人！拉余同飲。"},
+  tongzi:{expr:"calm",emos:[],act:"nod",line:"酒正沸，請用。"}
+};
+function clone(o){return JSON.parse(JSON.stringify(o));}
+/* 每幕可有多個場景，學生自行增加：每個場景有自己的名稱、背景、人物陣容與編輯設定，
+   一開始全空，不預放任何人物，全部由學生自己拉進來；三幕各自保留（重新整理回到空舞台）。
+   想一想蒐集維持每幕一份，不隨場景分。 */
+function newScene(act,name){
+  return {name:name,bg:ACT_DEFAULT_BG[act],chars:clone(ACTS[act].defaults),cast:[]};
+}
+var state={act:0,selected:null,showAll:false,playing:false,sound:true,timers:[],
+  actScenes:ACTS.map(function(a,i){return [newScene(i,"場景1")];}),
+  sceneIdx:[0,0,0],sceneSeq:[1,1,1]};
+var $=function(id){return document.getElementById(id);};
+var stageEl=$("stage"),captionEl=$("caption");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function emoOf(id){for(var i=0;i<EMOTIONS.length;i++)if(EMOTIONS[i].id===id)return EMOTIONS[i];return EMOTIONS[0];}
+function emosOf(st){return (st&&st.emos)?st.emos:[];}
+function emoSeqText(st){
+  var list=emosOf(st);
+  return list.length?list.map(function(id){return emoOf(id).label;}).join(" → "):"";
+}
+function actLabel(id){for(var i=0;i<ACTIONS.length;i++)if(ACTIONS[i].id===id)return ACTIONS[i].label;return "";}
+function sceneList(){return state.actScenes[state.act];}
+function curScene(){return sceneList()[state.sceneIdx[state.act]];}
+function cur(){return curScene().chars;}
+function cast(){return curScene().cast;}
+function presentIds(){return cast().map(function(e){return e.id;});}
+function castEntry(id){
+  var found=null;
+  cast().forEach(function(e){if(e.id===id)found=e;});
+  return found;
+}
+function ensureCharState(id){
+  if(!cur()[id])cur()[id]=clone(FALLBACK[id]);
+  return cur()[id];
+}
+function poseFor(bg,id){return (id==="guests"&&bg==="pavilion")?"sit":"stand";}
+function scaleFor(bg,id){
+  return id==="tongzi"?.94:(bg==="pavilion"?1.12:1.06);
+}
+function clampPos(id,x,y){
+  var maxX=id==="guests"?705:872;
+  return {x:Math.max(88,Math.min(maxX,x)),y:Math.max(335,Math.min(542,y))};
+}
+function freeSpot(id){
+  var bg=curScene().bg;
+  var y=bg==="pavilion"?486:(bg==="causeway"?500:462);
+  var centers=cast().map(function(e){return e.x+(e.id==="guests"?83:0);});
+  var candidates=[430,610,250,790];
+  for(var i=0;i<candidates.length;i++){
+    var ok=true;
+    centers.forEach(function(cx){if(Math.abs(cx-candidates[i])<150)ok=false;});
+    if(ok)return clampPos(id,candidates[i]-(id==="guests"?83:0),y);
+  }
+  return clampPos(id,480-(id==="guests"?83:0),y);
+}
+
+function bubbleSVG(line){
+  var text=(line||"").trim();
+  if(!text)return "";
+  var per=9,lines=[];
+  for(var i=0;i<text.length&&lines.length<4;i+=per)lines.push(text.slice(i,i+per));
+  var w=Math.max.apply(null,lines.map(function(l){return l.length;}))*20+34;
+  var h=lines.length*27+22;
+  var s='<rect x="'+(-w/2)+'" y="'+(-h)+'" width="'+w+'" height="'+h+'" rx="14"/>'
+    +'<path d="M-9,-2 L0,14 L11,-2 Z" fill="#fffdf7" stroke="#2e4a4f" stroke-width="2"/>';
+  lines.forEach(function(l,i){
+    s+='<text x="0" y="'+(-h+32+i*27)+'" text-anchor="middle">'+esc(l)+'</text>';
+  });
+  return s;
+}
+
+function figuresOf(entry){
+  /* 金陵客一組兩人：主位＋同伴（偏移 166），共用同一份編輯 */
+  if(entry.id==="guests")return [
+    {dx:0,opts:{primary:true,tagDX:74}},
+    {dx:166,opts:{variant:"guestsMate",primary:false}}
+  ];
+  return [{dx:0,opts:{}}];
+}
+function renderStage(){
+  var a=ACTS[state.act];
+  var chars=cast().map(function(entry){
+    return figuresOf(entry).map(function(f){
+      return '<g class="char" data-char="'+entry.id+'" data-dx="'+f.dx
+        +'" data-x="'+(entry.x+f.dx)+'" data-s="'+entry.s
+        +'" data-heady="'+(entry.pose==="sit"?-158:-184)
+        +'" transform="translate('+(entry.x+f.dx)+','+entry.y+') scale('+entry.s+')">'
+        +charSVG(entry.id,entry.pose,f.opts)+'</g>';
+    }).join("");
+  }).join("");
+  stageEl.innerHTML='<svg viewBox="0 0 960 562" role="img" aria-label="'+a.title+'場景">'
+    +scenery(curScene().bg)+'<g class="chars-layer">'+chars+'</g>'+snowLayer()+'</svg>'
+    +(cast().length?""
+      :'<div class="empty-hint"><span class="big">把人物從下方拉進來</span>'
+       +'<span class="small">「'+esc(curScene().name)+'」是空舞台——拖拉人物區的人物進來，或點一下加入，誰出場、站哪裡，由你們決定</span></div>');
+  stageEl.classList.toggle("playing",state.playing);
+  presentIds().forEach(function(id){updateChar(id);});
+  stageEl.querySelectorAll(".char").forEach(function(el){
+    el.addEventListener("pointerdown",function(e){
+      startStageDrag(e,el.getAttribute("data-char"));
+    });
+  });
+}
+function positionFigures(entry){
+  charEls(entry.id).forEach(function(el){
+    var dx=parseFloat(el.getAttribute("data-dx"))||0;
+    el.setAttribute("data-x",entry.x+dx);
+    el.setAttribute("transform","translate("+(entry.x+dx)+","+entry.y+") scale("+entry.s+")");
+  });
+}
+function charEls(id){return stageEl.querySelectorAll('.char[data-char="'+id+'"]');}
+function updateChar(id,activeEmo){
+  var st=cur()[id];if(!st)return;
+  if(activeEmo===undefined)activeEmo=-1;
+  charEls(id).forEach(function(el){updateFigure(el,id,st,activeEmo);});
+}
+function updateFigure(el,id,st,activeEmo){
+  el.setAttribute("class","char act-"+st.act+(state.selected===id?" selected":"")
+    +(el.classList.contains("speaking")?" speaking":"")
+    +(el.classList.contains("dragging")?" dragging":""));
+  el.querySelector(".face").innerHTML=faceSVG(st.expr);
+  /* 情緒標籤：列出完整順序，寬度隨內容伸縮並夾在畫面內 */
+  var list=emosOf(st);
+  var tag=el.querySelector(".emo-tag");
+  if(!tag)return; /* 同組的第二位人物不重複顯示標籤與台詞泡泡 */
+  var textEl=tag.querySelector("text"),rectEl=tag.querySelector("rect");
+  if(!list.length){
+    tag.style.display="none";
+  }else{
+    tag.style.display="";
+    tag.classList.toggle("playing",activeEmo>=0);
+    var plain=list.map(function(eid){return emoOf(eid).label;}).join(" → ");
+    var w=Math.max(64,plain.length*16.5+26);
+    var scale=parseFloat(el.getAttribute("data-s"))||1;
+    var charX=parseFloat(el.getAttribute("data-x"))||0;
+    var headY=parseFloat(el.getAttribute("data-heady"))||-184;
+    var offX=44; /* 標籤左緣（角色座標） */
+    var rightEdge=charX+(offX+w)*scale;
+    if(rightEdge>948)offX-=(rightEdge-948)/scale;
+    if(charX+offX*scale<8)offX=(8-charX)/scale;
+    tag.setAttribute("transform","translate("+offX+","+(headY-6)+")");
+    rectEl.setAttribute("x",0);rectEl.setAttribute("width",w);
+    textEl.setAttribute("x",w/2);
+    textEl.innerHTML=list.map(function(eid,i){
+      var cls=activeEmo<0?"":(i===activeEmo?"emo-on":"emo-dim");
+      var sep=i?'<tspan class="'+(activeEmo<0?"":"emo-dim")+'"> → </tspan>':"";
+      return sep+'<tspan class="'+cls+'">'+esc(emoOf(eid).label)+'</tspan>';
+    }).join("");
+  }
+  var bubble=el.querySelector(".bubble");
+  bubble.innerHTML=bubbleSVG(st.line);
+  bubble.classList.toggle("show",!!(st.line||"").trim()
+    &&(state.showAll||state.selected===id||el.classList.contains("speaking")));
+}
+function refreshBubbles(){presentIds().forEach(function(id){updateChar(id);});}
+
+/* ================= 編輯面板 ================= */
+function buildOpts(elId,items,key){
+  var el=$(elId);el.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");
+    b.className="opt"+(it.id==="none"?" stop":"");
+    b.textContent=it.label;b.dataset.value=it.id;
+    b.addEventListener("click",function(){
+      if(!state.selected)return;
+      cur()[state.selected][key]=it.id;
+      updateChar(state.selected);syncPanel();
+    });
+    el.appendChild(b);
+  });
+}
+function buildEmoOpts(){
+  var el=$("emoOpts");el.innerHTML="";
+  EMOTIONS.forEach(function(it){
+    var b=document.createElement("button");
+    b.className="opt";b.dataset.value=it.id;
+    b.innerHTML=esc(it.label)+'<span class="badge" aria-hidden="true"></span>';
+    b.addEventListener("click",function(){
+      if(!state.selected)return;
+      var st=cur()[state.selected];
+      if(!st.emos)st.emos=[];
+      var i=st.emos.indexOf(it.id);
+      if(i>=0)st.emos.splice(i,1);else st.emos.push(it.id);
+      updateChar(state.selected);syncPanel();
+    });
+    el.appendChild(b);
+  });
+}
+function syncPanel(){
+  var id=state.selected;
+  $("btnRemoveChar").hidden=!id;
+  $("lineInput").disabled=!id;
+  $("btnSpeak").disabled=!id;
+  $("btnClearLine").disabled=!id;
+  document.querySelectorAll("#exprOpts .opt,#emoOpts .opt,#actOpts .opt").forEach(function(b){
+    b.disabled=!id;
+    if(!id){b.setAttribute("aria-pressed","false");}
+  });
+  if(!id){
+    $("selName").textContent="還沒有人物";
+    $("selDesc").textContent="從人物區拉一位進來，或點一下加入。";
+    $("emoSeq").innerHTML='<span class="seq-none">有人物進場後，就能在這裡編輯表情、情緒、動作與台詞。</span>';
+    $("lineInput").value="";
+    $("roster").querySelectorAll(".chip").forEach(function(b){
+      b.setAttribute("aria-pressed","false");
+    });
+    return;
+  }
+  var st=ensureCharState(id);
+  $("selName").textContent=CHARS[id].name;
+  $("selDesc").textContent=CHARS[id].desc;
+  [["exprOpts",st.expr],["actOpts",st.act]].forEach(function(pair){
+    $(pair[0]).querySelectorAll(".opt").forEach(function(b){
+      b.setAttribute("aria-pressed",b.dataset.value===pair[1]?"true":"false");
+    });
+  });
+  /* 情緒複選：按鈕顯示順序徽章，下方列出完整順序 */
+  var list=emosOf(st);
+  $("emoOpts").querySelectorAll(".opt").forEach(function(b){
+    var i=list.indexOf(b.dataset.value);
+    b.setAttribute("aria-pressed",i>=0?"true":"false");
+    var badge=b.querySelector(".badge");
+    badge.textContent=i>=0?String(i+1):"";
+    badge.classList.toggle("show",i>=0);
+  });
+  var seq=$("emoSeq");seq.innerHTML="";
+  var label=document.createElement("span");
+  if(list.length){
+    label.innerHTML='順序：<span class="seq-text">'+esc(emoSeqText(st))+'</span>';
+    seq.appendChild(label);
+    var clear=document.createElement("button");
+    clear.className="btn-clear-emo";clear.textContent="清除情緒";
+    clear.addEventListener("click",function(){
+      cur()[state.selected].emos=[];
+      updateChar(state.selected);syncPanel();
+    });
+    seq.appendChild(clear);
+  }else{
+    label.className="seq-none";
+    label.textContent="尚未選情緒，點上方按鈕依先後加入。";
+    seq.appendChild(label);
+  }
+  if(document.activeElement!==$("lineInput"))$("lineInput").value=st.line||"";
+  $("roster").querySelectorAll(".chip").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.value===id?"true":"false");
+  });
+}
+function buildRoster(){
+  var el=$("roster");el.innerHTML="";
+  CHAR_ORDER.filter(function(id){return !!castEntry(id);}).forEach(function(id){
+    var b=document.createElement("button");
+    b.className="chip";b.textContent=CHARS[id].name;b.dataset.value=id;
+    b.addEventListener("click",function(){selectChar(id);});
+    el.appendChild(b);
+  });
+  buildOrderList();
+}
+function selectChar(id){
+  state.selected=id;
+  refreshBubbles();syncPanel();
+}
+function setCaption(who,text,hint){
+  captionEl.innerHTML=(who?'<span class="who">'+esc(who)+'</span>':"")
+    +'<span class="'+(hint?"hint":"")+'">'+esc(text)+'</span>';
+}
+
+/* ================= 幕次 ================= */
+var ACT_NO=["第一幕","第二幕","第三幕"];
+function gotoAct(n){
+  stopPlay();
+  state.act=n;
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected",+t.dataset.act===n?"true":"false");
+  });
+  $("segNo").textContent=ACT_NO[n];
+  $("segTitle").textContent=ACTS[n].title;
+  $("segment").textContent=ACTS[n].segment;
+  $("question").textContent=ACTS[n].question;
+  $("clearConfirm").classList.remove("show");
+  renderThoughts();
+  document.querySelectorAll("#fullText .seg").forEach(function(s,i){
+    s.classList.toggle("on",i===n);
+  });
+  if(!state.selected||!castEntry(state.selected)){
+    state.selected=cast().length?cast()[0].id:null;
+  }
+  buildRoster();renderStage();syncTray();syncPanel();syncSceneBar();
+  setCaption("",cast().length
+    ? ACT_NO[n]+"「"+ACTS[n].title+"」・"+curScene().name+"——點人物編輯、拖動換位置；一幕可以增加好幾個場景。"
+    : ACT_NO[n]+"「"+ACTS[n].title+"」・"+curScene().name+"——這個場景還沒有人物，從下方人物區拉一位進來吧。",true);
+}
+
+
+/* ================= 場景：增加／改名／複製／刪除／背景 ================= */
+function syncSceneBar(){
+  var tabs=$("sceneTabs");tabs.innerHTML="";
+  sceneList().forEach(function(sc,i){
+    var b=document.createElement("button");
+    b.className="scene-tab";b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",i===state.sceneIdx[state.act]?"true":"false");
+    b.textContent=sc.name||("場景"+(i+1));
+    b.setAttribute("aria-label",sc.name||("場景"+(i+1)));
+    b.title="點一下切換到這個場景；連點兩下改名";
+    b.addEventListener("click",function(){
+      if(i!==state.sceneIdx[state.act])gotoScene(i);
+    });
+    b.addEventListener("dblclick",function(){
+      var inp=$("sceneNameInput");inp.focus();inp.select();
+    });
+    tabs.appendChild(b);
+  });
+  var inp=$("sceneNameInput");
+  if(document.activeElement!==inp)inp.value=curScene().name;
+  $("btnDelScene").disabled=sceneList().length<=1;
+  $("bgOpts").querySelectorAll(".bg-opt").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.value===curScene().bg?"true":"false");
+  });
+}
+function switchSceneInternal(i){
+  state.sceneIdx[state.act]=i;
+  $("delSceneConfirm").classList.remove("show");
+  if(!state.selected||!castEntry(state.selected)){
+    state.selected=cast().length?cast()[0].id:null;
+  }
+  buildRoster();renderStage();syncTray();syncPanel();syncSceneBar();
+}
+function gotoScene(i){
+  stopPlay();
+  switchSceneInternal(i);
+  setCaption("",cast().length
+    ? "「"+curScene().name+"」——點人物編輯、拖動換位置；每個場景的人物與設定各自保留。"
+    : "「"+curScene().name+"」是空舞台——從下方人物區把人物拉進來吧。",true);
+}
+function addScene(){
+  stopPlay();
+  state.sceneSeq[state.act]++;
+  var sc=newScene(state.act,"場景"+state.sceneSeq[state.act]);
+  sceneList().push(sc);
+  switchSceneInternal(sceneList().length-1);
+  setCaption("","新場景「"+sc.name+"」開好了，是空舞台——自己拉人物、選背景，也可以點名稱改成「上船」之類的名字。",true);
+  var inp=$("sceneNameInput");inp.focus();inp.select();
+}
+function duplicateScene(){
+  stopPlay();
+  var copy=clone(curScene());
+  copy.name=(curScene().name+"・複本").slice(0,16);
+  sceneList().splice(state.sceneIdx[state.act]+1,0,copy);
+  switchSceneInternal(state.sceneIdx[state.act]+1);
+  setCaption("","已複製成「"+copy.name+"」——人物、位置、背景都一樣，改一點表情、動作或台詞，就能接成連續動作。",true);
+}
+function deleteScene(){
+  if(sceneList().length<=1)return;
+  stopPlay();
+  var gone=curScene().name;
+  sceneList().splice(state.sceneIdx[state.act],1);
+  switchSceneInternal(Math.min(state.sceneIdx[state.act],sceneList().length-1));
+  setCaption("","「"+gone+"」已刪除，現在在「"+curScene().name+"」。",true);
+}
+function setBackground(bg){
+  if(curScene().bg===bg)return;
+  stopPlay();
+  curScene().bg=bg;
+  cast().forEach(function(e){
+    e.pose=poseFor(bg,e.id);e.s=scaleFor(bg,e.id);
+  });
+  renderStage();syncSceneBar();
+  var label=bg;
+  BACKGROUNDS.forEach(function(b){if(b.id===bg)label=b.label;});
+  setCaption("","「"+curScene().name+"」背景換成「"+label+"」，人物都還在，可再拖動位置。",true);
+}
+function buildBgOpts(){
+  var el=$("bgOpts");el.innerHTML="";
+  BACKGROUNDS.forEach(function(b){
+    var btn=document.createElement("button");
+    btn.className="bg-opt";btn.dataset.value=b.id;btn.textContent=b.label;
+    btn.addEventListener("click",function(){setBackground(b.id);});
+    el.appendChild(btn);
+  });
+}
+
+/* ================= 人物區：選人物、拉進場 ================= */
+function thumbSVG(id){
+  function fig(fid,pose,opts,tx,s){
+    var body=charSVG(fid,pose,opts).replace('<g class="face"></g>',
+      '<g class="face">'+faceSVG("calm")+'</g>');
+    return '<g transform="translate('+tx+',0) scale('+s+')">'+body+'</g>';
+  }
+  if(id==="guests"){
+    return '<svg viewBox="-168 -208 336 242" aria-hidden="true">'
+      +fig("guests","sit",{primary:false},-80,.94)
+      +fig("guests","sit",{variant:"guestsMate",primary:false},80,.94)+'</svg>';
+  }
+  return '<svg viewBox="-82 -222 164 244" aria-hidden="true">'
+    +fig(id,"stand",{primary:false},0,id==="tongzi"?.9:1)+'</svg>';
+}
+function buildTray(){
+  var el=$("trayCards");el.innerHTML="";
+  CHAR_ORDER.forEach(function(id){
+    var b=document.createElement("button");
+    b.className="tray-card";b.dataset.char=id;
+    b.innerHTML=thumbSVG(id)
+      +'<span class="t-name">'+CHARS[id].name+'</span>'
+      +'<span class="t-status"></span>';
+    b.addEventListener("pointerdown",function(e){startTrayDrag(e,id);});
+    b.addEventListener("click",function(){
+      if(suppressTrayClick){suppressTrayClick=false;return;}
+      if(castEntry(id)){selectChar(id);return;}
+      addChar(id);
+    });
+    el.appendChild(b);
+  });
+}
+function syncTray(){
+  $("trayCards").querySelectorAll(".tray-card").forEach(function(card){
+    var id=card.dataset.char,inCast=!!castEntry(id);
+    card.classList.toggle("in-cast",inCast);
+    card.querySelector(".t-status").textContent=inCast?"已在場":"拉進場景／點一下加入";
+    card.setAttribute("aria-label",CHARS[id].name+(inCast?"，已在場，點選編輯":"，拉進場景或點一下加入"));
+  });
+}
+function addChar(id,pos){
+  if(castEntry(id)){selectChar(id);return;}
+  stopPlay();
+  ensureCharState(id);
+  /* 拖拉放開的位置由學生決定；點一下加入則落在舞台空位，之後可再拖動 */
+  var p=pos?clampPos(id,pos.x,pos.y):freeSpot(id);
+  cast().push({id:id,x:p.x,y:p.y,s:scaleFor(curScene().bg,id),pose:poseFor(curScene().bg,id)});
+  buildRoster();renderStage();syncTray();selectChar(id);
+  setCaption("",CHARS[id].name+"進場了——拖動換位置，點他編輯表情、情緒、動作與台詞。",true);
+}
+function removeChar(id){
+  if(!castEntry(id))return;
+  stopPlay();
+  curScene().cast=cast().filter(function(e){return e.id!==id;});
+  if(state.selected===id)state.selected=cast().length?cast()[0].id:null;
+  buildRoster();renderStage();syncTray();syncPanel();
+  setCaption("",cast().length
+    ? CHARS[id].name+"已移出這個場景，可從人物區再拉回來。"
+    : CHARS[id].name+"已移出，這個場景現在沒有人物，從人物區拉一位進來吧。",true);
+}
+
+/* ---- 拖拉（滑鼠＋觸控，Pointer Events） ---- */
+var drag=null,suppressTrayClick=false;
+var TRAY_HINT="把人物往上拉進場景，或點一下加入；場景裡的人物可拖動位置，拖回這裡就移出。";
+function stageRect(){return stageEl.getBoundingClientRect();}
+function overRect(r,x,y){return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
+function svgPoint(clientX,clientY){
+  var r=stageRect();
+  return {x:(clientX-r.left)/r.width*960,y:(clientY-r.top)/r.height*562};
+}
+function makeGhost(id){
+  var g=document.createElement("div");
+  g.className="ghost";
+  g.innerHTML=thumbSVG(id)+'<span class="g-name">'+CHARS[id].name+'</span>';
+  document.body.appendChild(g);
+  return g;
+}
+function startTrayDrag(e,id){
+  if(castEntry(id))return; /* 已在場：點選編輯，不重複加入 */
+  if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();
+  drag={type:"tray",id:id,startX:e.clientX,startY:e.clientY,moved:false,ghost:null};
+}
+function startStageDrag(e,id){
+  if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();
+  selectChar(id);
+  var entry=castEntry(id);if(!entry)return;
+  var pt=svgPoint(e.clientX,e.clientY);
+  drag={type:"stage",id:id,startX:e.clientX,startY:e.clientY,moved:false,
+    offX:pt.x-entry.x,offY:pt.y-entry.y};
+  /* 拖動的人物移到最上層（金陵客兩人一起） */
+  var layer=stageEl.querySelector(".chars-layer");
+  charEls(id).forEach(function(el){layer.appendChild(el);el.classList.add("dragging");});
+}
+function endDragUI(){
+  if(drag&&drag.ghost)drag.ghost.remove();
+  stageEl.classList.remove("drop-target");
+  $("tray").classList.remove("drop-remove");
+  $("trayHint").textContent=TRAY_HINT;
+  stageEl.querySelectorAll(".char.dragging").forEach(function(el){
+    el.classList.remove("dragging");
+  });
+}
+window.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>8){
+    drag.moved=true;
+    if(drag.type==="tray")drag.ghost=makeGhost(drag.id);
+    if(drag.type==="stage"&&state.playing)stopPlay();
+  }
+  if(!drag.moved)return;
+  if(drag.type==="tray"){
+    drag.ghost.style.left=e.clientX+"px";
+    drag.ghost.style.top=e.clientY+"px";
+    stageEl.classList.toggle("drop-target",overRect(stageRect(),e.clientX,e.clientY));
+  }else{
+    var entry=castEntry(drag.id);if(!entry)return;
+    var pt=svgPoint(e.clientX,e.clientY);
+    var p=clampPos(drag.id,pt.x-drag.offX,pt.y-drag.offY);
+    entry.x=p.x;entry.y=p.y;
+    positionFigures(entry);
+    var overTray=overRect($("tray").getBoundingClientRect(),e.clientX,e.clientY);
+    $("tray").classList.toggle("drop-remove",overTray);
+    $("trayHint").textContent=overTray
+      ? "放開就把"+CHARS[drag.id].name+"移出這個場景" : TRAY_HINT;
+  }
+},{passive:true});
+function finishDrag(e,cancelled){
+  if(!drag)return;
+  var d=drag;
+  endDragUI();
+  drag=null;
+  if(d.type==="tray"){
+    if(!d.moved)return; /* 點一下：交給 click 加入 */
+    suppressTrayClick=true;
+    setTimeout(function(){suppressTrayClick=false;},120);
+    if(!cancelled&&overRect(stageRect(),e.clientX,e.clientY)){
+      var pt=svgPoint(e.clientX,e.clientY);
+      addChar(d.id,{x:pt.x-(d.id==="guests"?83:0),y:pt.y+64});
+    }
+  }else{
+    if(!cancelled&&d.moved&&overRect($("tray").getBoundingClientRect(),e.clientX,e.clientY)){
+      removeChar(d.id);
+      return;
+    }
+    var entry=castEntry(d.id);
+    if(entry){positionFigures(entry);updateChar(d.id);}
+  }
+}
+window.addEventListener("pointerup",function(e){finishDrag(e,false);});
+window.addEventListener("pointercancel",function(e){finishDrag(e,true);});
+document.addEventListener("keydown",function(e){
+  if(!state.selected)return;
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"))return;
+  var step=e.shiftKey?30:10,dx=0,dy=0;
+  if(e.key==="ArrowLeft")dx=-step;
+  else if(e.key==="ArrowRight")dx=step;
+  else if(e.key==="ArrowUp")dy=-step;
+  else if(e.key==="ArrowDown")dy=step;
+  else return;
+  var entry=castEntry(state.selected);if(!entry)return;
+  e.preventDefault();
+  var p=clampPos(entry.id,entry.x+dx,entry.y+dy);
+  entry.x=p.x;entry.y=p.y;
+  positionFigures(entry);updateChar(entry.id);
+});
+
+/* ================= 想一想：蒐集學生想法 ================= */
+var THOUGHT_KEY="huxinting-thoughts-v1";
+var thoughts=[[],[],[]];
+try{
+  var saved=JSON.parse(window.localStorage.getItem(THOUGHT_KEY)||"null");
+  if(saved&&saved.length===3)thoughts=saved.map(function(a){return Array.isArray(a)?a:[];});
+}catch(e){/* 儲存不可用時改用記憶體 */}
+function saveThoughts(){
+  try{window.localStorage.setItem(THOUGHT_KEY,JSON.stringify(thoughts));}catch(e){}
+}
+function renderThoughts(){
+  var list=thoughts[state.act]||[];
+  var ul=$("thoughtList");ul.innerHTML="";
+  $("thoughtEmpty").style.display=list.length?"none":"";
+  list.forEach(function(t,i){
+    var li=document.createElement("li");
+    var no=document.createElement("span");no.className="t-no";no.textContent=String(i+1);
+    var body=document.createElement("div");body.className="t-body";
+    if(t.name){
+      var who=document.createElement("div");who.className="t-who";who.textContent=t.name;
+      body.appendChild(who);
+    }
+    var txt=document.createElement("div");txt.className="t-text";txt.textContent=t.text;
+    body.appendChild(txt);
+    var del=document.createElement("button");
+    del.className="t-del";del.textContent="✕";
+    del.setAttribute("aria-label","刪除第 "+(i+1)+" 條想法");
+    del.addEventListener("click",function(){
+      thoughts[state.act].splice(i,1);
+      saveThoughts();renderThoughts();
+    });
+    li.appendChild(no);li.appendChild(body);li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+function addThought(){
+  var text=$("thoughtInput").value.trim();
+  if(!text){$("thoughtInput").focus();return;}
+  if(!validateIdentity(true))return; /* 想法連同姓名班級座號存檔，先填身分 */
+  thoughts[state.act].push({name:identityLabel(getIdentity()),text:text});
+  saveThoughts();renderThoughts();
+  $("thoughtInput").value="";
+  $("thoughtInput").focus();
+  forceSave(); /* 立刻存檔（雲端或本機），不等自動存檔偵測 */
+}
+
+/* ================= 語音朗讀 ================= */
+var VOICE_STYLE={
+  zhang:{pitch:.9,rate:.92},guests:{pitch:1.08,rate:1.06},
+  boatman:{pitch:.72,rate:.88},tongzi:{pitch:1.35,rate:1.05}
+};
+var zhVoice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  var vs=window.speechSynthesis.getVoices()||[];
+  zhVoice=vs.filter(function(v){return /^zh[-_]TW/i.test(v.lang);})[0]
+        ||vs.filter(function(v){return /^zh/i.test(v.lang);})[0]||null;
+  var hint=$("voiceHint");
+  if(!hint)return;
+  if(vs.length&&!zhVoice){
+    hint.hidden=false;
+    hint.textContent="小提示：這台裝置找不到中文語音，朗讀可能以其他語言發音或沒有聲音；其他功能不受影響。";
+  }else{hint.hidden=true;}
+}
+function stopSpeak(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
+function speakLine(id,text){
+  /* 回傳 Promise：朗讀結束（onend/onerror）才 resolve，播放據此換下一位 */
+  text=(text||"").trim();
+  if(!state.sound||!text||!("speechSynthesis" in window))return Promise.resolve();
+  stopSpeak();
+  return new Promise(function(resolve){
+    var done=false;
+    function finish(){if(!done){done=true;resolve();}}
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="zh-TW";
+    if(zhVoice)u.voice=zhVoice;
+    var st=VOICE_STYLE[id]||{pitch:1,rate:1};
+    u.pitch=st.pitch;u.rate=st.rate;
+    u.onend=finish;u.onerror=finish;
+    /* 保險上限：語音引擎卡住時不至於永遠停在這一位 */
+    setTimeout(finish,Math.max(8000,text.length*600+4000));
+    window.speechSynthesis.speak(u);
+  });
+}
+function animateEmotions(id){
+  /* 依順序逐個亮起情緒標籤，每個約 1.2 秒 */
+  var list=emosOf(cur()[id]);
+  list.forEach(function(_,i){
+    state.timers.push(setTimeout(function(){updateChar(id,i);},i*1200));
+  });
+  if(list.length){
+    state.timers.push(setTimeout(function(){updateChar(id,-1);},list.length*1200+350));
+  }
+}
+/* ================= 播放 ================= */
+var playToken=0;
+function stopPlay(){
+  playToken++;
+  state.timers.forEach(clearTimeout);state.timers=[];
+  stopSpeak();
+  state.playing=false;
+  stageEl.classList.remove("playing");
+  stageEl.querySelectorAll(".char.speaking").forEach(function(el){el.classList.remove("speaking");});
+  $("btnPlay").hidden=false;$("btnPlayScene").hidden=false;$("btnStop").hidden=true;
+  refreshBubbles();
+}
+function playOrder(){
+  /* 只演目前場景在場的人物，依加入順序出場 */
+  return presentIds().filter(function(id){return !!ensureCharState(id);});
+}
+function playScenes(indices,wholeAct){
+  var anyCast=indices.some(function(i){return sceneList()[i].cast.length;});
+  if(!anyCast){
+    setCaption("",wholeAct
+      ? "這一幕的場景都還沒有人物，先從下方人物區拉一位進來再播放。"
+      : "這個場景還沒有人物，先從下方人物區拉一位進來再播放。",true);
+    return;
+  }
+  stopPlay();
+  var token=playToken;
+  state.playing=true;
+  stageEl.classList.add("playing");
+  $("btnPlay").hidden=true;$("btnPlayScene").hidden=true;$("btnStop").hidden=false;
+  var si=0;
+  function nextScene(){
+    if(token!==playToken)return;
+    if(si>=indices.length){
+      stopPlay();
+      setCaption("",wholeAct
+        ? "這一幕全部場景演完了。可以增加場景、改台詞，再播一次。"
+        : "這個場景演完了。可以改台詞、換動作，再播一次。",true);
+      return;
+    }
+    /* 切換到下一個場景（背景、人物一起換），再依序演出 */
+    switchSceneInternal(indices[si]);
+    stageEl.classList.add("playing");
+    var seq=playOrder();
+    if(!seq.length){
+      setCaption("","「"+curScene().name+"」還沒有人物，跳到下一個場景。",true);
+      state.timers.push(setTimeout(function(){si++;nextScene();},1100));
+      return;
+    }
+    stepChar(seq,0,function(){
+      si++;
+      state.timers.push(setTimeout(nextScene,550));
+    });
+  }
+  function stepChar(seq,i,done){
+    if(token!==playToken)return;
+    if(i>=seq.length){done();return;}
+    var id=seq[i],st=cur()[id];
+    stageEl.querySelectorAll(".char.speaking").forEach(function(el){el.classList.remove("speaking");});
+    charEls(id).forEach(function(el){el.classList.add("speaking");});
+    selectChar(id);
+    var line=(st.line||"").trim();
+    setCaption(CHARS[id].name,line||("（"+actLabel(st.act)+"）"));
+    var scCap=document.createElement("span");
+    scCap.className="scene-cap";scCap.textContent=curScene().name;
+    captionEl.appendChild(scCap);
+    var seqText=emoSeqText(st);
+    if(seqText){
+      var cap=document.createElement("span");
+      cap.className="emo-seq-cap";cap.textContent=seqText;
+      captionEl.appendChild(cap);
+    }
+    refreshBubbles();
+    animateEmotions(id);
+    /* 等語音唸完，且至少停留估算時間（靜音時依台詞長度），才換下一位 */
+    var minDur=Math.max(2600,line.length*300+1000,emosOf(st).length*1200+500);
+    var wait=new Promise(function(resolve){
+      state.timers.push(setTimeout(resolve,minDur));
+    });
+    Promise.all([wait,speakLine(id,line)]).then(function(){
+      if(token!==playToken)return;
+      state.timers.push(setTimeout(function(){stepChar(seq,i+1,done);},350));
+    });
+  }
+  nextScene();
+}
+function playAct(){
+  /* 依場景順序連續播放整幕：場景1演完自動換場景2 */
+  playScenes(sceneList().map(function(_,i){return i;}),true);
+}
+function playCurrentScene(){
+  playScenes([state.sceneIdx[state.act]],false);
+}
+
+/* ================= 事件 ================= */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){gotoAct(+t.dataset.act);});
+});
+$("btnPlay").addEventListener("click",playAct);
+$("btnPlayScene").addEventListener("click",playCurrentScene);
+$("btnStop").addEventListener("click",function(){
+  stopPlay();setCaption("","已停止播放。點人物繼續編輯。",true);
+});
+$("btnReset").addEventListener("click",function(){
+  stopPlay();
+  curScene().chars=clone(ACTS[state.act].defaults);
+  curScene().cast=[];
+  state.selected=null;
+  buildRoster();renderStage();syncTray();syncPanel();
+  setCaption("","「"+curScene().name+"」已清空，人物都回到人物區——重新把人物拉進來吧（其他場景不受影響）。",true);
+});
+$("btnAddScene").addEventListener("click",addScene);
+$("btnDupScene").addEventListener("click",duplicateScene);
+$("btnDelScene").addEventListener("click",function(){
+  if(sceneList().length<=1)return;
+  $("delSceneText").textContent="確定刪除「"+curScene().name+"」嗎？裡面的人物與設定都會消失（至少會保留一個場景）。";
+  $("delSceneConfirm").classList.add("show");
+});
+$("btnDelSceneYes").addEventListener("click",deleteScene);
+$("btnDelSceneNo").addEventListener("click",function(){
+  $("delSceneConfirm").classList.remove("show");
+});
+$("sceneNameInput").addEventListener("input",function(){
+  curScene().name=this.value;
+  syncSceneBar();
+});
+$("sceneNameInput").addEventListener("change",function(){
+  if(!this.value.trim()){
+    curScene().name="場景"+(state.sceneIdx[state.act]+1);
+    this.value=curScene().name;
+  }else{
+    curScene().name=this.value.trim();
+    this.value=curScene().name;
+  }
+  renderStage();syncSceneBar();
+});
+$("btnRemoveChar").addEventListener("click",function(){
+  if(state.selected)removeChar(state.selected);
+});
+$("btnAddThought").addEventListener("click",addThought);
+$("thoughtInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))addThought();
+});
+$("btnClearThoughts").addEventListener("click",function(){
+  if(!(thoughts[state.act]||[]).length)return;
+  $("clearConfirm").classList.add("show");
+});
+$("btnClearYes").addEventListener("click",function(){
+  thoughts[state.act]=[];
+  saveThoughts();renderThoughts();
+  $("clearConfirm").classList.remove("show");
+});
+$("btnClearNo").addEventListener("click",function(){
+  $("clearConfirm").classList.remove("show");
+});
+$("lineInput").addEventListener("input",function(){
+  if(!state.selected)return;
+  cur()[state.selected].line=this.value;
+  updateChar(state.selected);
+});
+$("btnSound").addEventListener("click",function(){
+  state.sound=!state.sound;
+  this.textContent=state.sound?"聲音：開":"聲音：關";
+  this.setAttribute("aria-pressed",state.sound?"true":"false");
+  if(!state.sound)stopSpeak();
+});
+$("btnSpeak").addEventListener("click",function(){
+  if(!state.selected)return;
+  animateEmotions(state.selected);
+  if(!state.sound){setCaption("","聲音目前是關閉的，先按上方「聲音：關」打開。",true);return;}
+  speakLine(state.selected,cur()[state.selected].line);
+});
+$("btnClearLine").addEventListener("click",function(){
+  if(!state.selected)return;
+  cur()[state.selected].line="";$("lineInput").value="";
+  updateChar(state.selected);
+});
+$("btnShowAll").addEventListener("click",function(){
+  state.showAll=!state.showAll;
+  this.setAttribute("aria-pressed",state.showAll?"true":"false");
+  this.textContent=state.showAll?"只顯示選取者台詞":"顯示全部台詞";
+  refreshBubbles();
+});
+
+/* ================= 學生身分・雲端存檔・展示屏幕 =================
+   身分不用代碼：姓名＋班級＋座號就是唯一鍵，輸入後記在本機，
+   換電腦輸入相同資料即可載入接著做。
+   後端協定（老師的 Google Apps Script＋試算表，端點在「設定」填入）：
+   POST JSON {action:'save', student:{name,class,seat}, work:{...}, ideas:[...], updatedAt}
+        以 text/plain 送出避免 CORS preflight，回 {ok:true}
+   GET  ?action=load&class=&seat=&name=  回 {ok:true, work, ideas}
+   GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
+   端點未設定或離線時，作品存 localStorage，本機功能照常。 */
+var ID_KEY="huxinting-identity-v1", EP_KEY="huxinting-endpoint-v1";
+/* 老師已部署的 Apps Script 端點：學生打開即自動連雲端，不需在設定區填；
+   設定區仍可改端點，清空儲存則改回本機模式。 */
+var DEFAULT_ENDPOINT="https://script.google.com/macros/s/AKfycbyfcRzr0QUpMnLdyWHxKj6N09YVESnvIHQJJhccULBWbNgUYytP3v9S-mKg7aHz4b9LKw/exec";
+var WORK_PREFIX="huxinting-work-v1:", DRAFT_KEY="huxinting-draft-v1";
+var endpoint="", currentOwnerKey=null, loadingWork=false;
+var loadToken=0, saveToken=0, lastSnap="", saveTimer=null, identityTimer=null;
+
+function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{window.localStorage.removeItem(k);}catch(e){}}
+function nowTime(){
+  var d=new Date();
+  return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+}
+function setStatus(text){$("saveStatus").textContent=text;}
+function getIdentity(){
+  return {name:$("idName").value.trim(),"class":$("idClass").value.trim(),seat:$("idSeat").value.trim()};
+}
+function identityComplete(id){return !!(id.name&&id["class"]&&id.seat);}
+function identityKey(id){return id["class"]+"|"+id.seat+"|"+id.name;}
+function identityLabel(id){
+  if(!id)return "";
+  var cls=id["class"]+(id["class"].endsWith("班")?"":"班");
+  var seat=id.seat+(id.seat.endsWith("號")?"":"號");
+  return cls+" "+seat+" "+id.name;
+}
+function validateIdentity(focusFirst){
+  var id=getIdentity(), ok=true, first=null;
+  [["idName",id.name],["idClass",id["class"]],["idSeat",id.seat]].forEach(function(pair){
+    var el=$(pair[0]), empty=!pair[1];
+    el.classList.toggle("invalid",empty);
+    if(empty){ok=false;if(!first)first=el;}
+  });
+  if(!ok){
+    setStatus("請先輸入姓名、班級、座號（紅框處），才能存檔與載入作品。");
+    if(focusFirst&&first)first.focus();
+  }
+  return ok;
+}
+
+/* ---- 作品序列化／還原 ---- */
+function serializeWork(){
+  return {actScenes:clone(state.actScenes),sceneIdx:state.sceneIdx.slice(),
+    sceneSeq:state.sceneSeq.slice(),act:state.act};
+}
+function snapshotString(){
+  return JSON.stringify({work:serializeWork(),ideas:thoughts});
+}
+function workNonEmpty(work,ideas){
+  if(ideas&&ideas.some(function(a){return a&&a.length;}))return true;
+  if(!work||!work.actScenes)return false;
+  return work.actScenes.some(function(scenes){
+    return scenes&&scenes.some(function(sc){return sc&&sc.cast&&sc.cast.length;});
+  });
+}
+function currentWorkNonEmpty(){return workNonEmpty(serializeWork(),thoughts);}
+function sanitizeScene(sc,act,i){
+  sc=(sc&&typeof sc==="object")?sc:{};
+  var bg=BACKGROUNDS.some(function(b){return b.id===sc.bg;})?sc.bg:ACT_DEFAULT_BG[act];
+  var chars={};
+  CHAR_ORDER.forEach(function(id){
+    var base=clone((ACTS[act].defaults&&ACTS[act].defaults[id])||FALLBACK[id]);
+    var saved=(sc.chars&&sc.chars[id])||{};
+    var merged=Object.assign(base,saved);
+    merged.emos=Array.isArray(merged.emos)
+      ? merged.emos.filter(function(e){return EMOTIONS.some(function(x){return x.id===e;});}) : [];
+    chars[id]=merged;
+  });
+  var castArr=(Array.isArray(sc.cast)?sc.cast:[]).filter(function(e){
+    return e&&CHAR_ORDER.indexOf(e.id)>=0;
+  }).map(function(e){
+    var p=clampPos(e.id,isFinite(e.x)?e.x:430,isFinite(e.y)?e.y:462);
+    return {id:e.id,x:p.x,y:p.y,s:isFinite(e.s)?e.s:scaleFor(bg,e.id),pose:poseFor(bg,e.id)};
+  });
+  /* 同一人物在同一場景只留一位 */
+  var seen={},dedup=[];
+  castArr.forEach(function(e){if(!seen[e.id]){seen[e.id]=1;dedup.push(e);}});
+  return {name:(typeof sc.name==="string"&&sc.name.trim())?sc.name.slice(0,16):("場景"+(i+1)),
+    bg:bg,chars:chars,cast:dedup};
+}
+function applyWork(work,ideas){
+  stopPlay();
+  work=(work&&typeof work==="object")?work:{};
+  state.actScenes=ACTS.map(function(a,i){
+    var scenes=(work.actScenes&&Array.isArray(work.actScenes[i])&&work.actScenes[i].length)
+      ? work.actScenes[i] : [newScene(i,"場景1")];
+    return scenes.map(function(sc,j){return sanitizeScene(sc,i,j);});
+  });
+  state.sceneIdx=ACTS.map(function(a,i){
+    var v=work.sceneIdx&&work.sceneIdx[i];
+    return Math.max(0,Math.min(state.actScenes[i].length-1,isFinite(v)?v:0));
+  });
+  state.sceneSeq=ACTS.map(function(a,i){
+    var v=work.sceneSeq&&work.sceneSeq[i];
+    return Math.max(state.actScenes[i].length,isFinite(v)?v:1);
+  });
+  state.act=Math.max(0,Math.min(2,isFinite(work.act)?work.act:0));
+  state.selected=null;state.showAll=false;
+  thoughts=[0,1,2].map(function(i){
+    var arr=(ideas&&Array.isArray(ideas[i]))?ideas[i]:[];
+    return arr.filter(function(t){return t&&typeof t.text==="string"&&t.text.trim();})
+      .map(function(t){return {name:typeof t.name==="string"?t.name:"",text:t.text};});
+  });
+  saveThoughts();
+  gotoAct(state.act);
+  lastSnap=snapshotString();
+}
+function resetWorkEmpty(){
+  stopPlay();
+  state.actScenes=ACTS.map(function(a,i){return [newScene(i,"場景1")];});
+  state.sceneIdx=[0,0,0];state.sceneSeq=[1,1,1];
+  state.selected=null;state.showAll=false;
+  thoughts=[[],[],[]];saveThoughts();
+  gotoAct(0);
+  lastSnap=snapshotString();
+}
+
+/* ---- 本機存檔與雲端送出 ---- */
+function buildPayload(){
+  return {action:"save",student:getIdentity(),work:serializeWork(),
+    ideas:clone(thoughts),updatedAt:new Date().toISOString()};
+}
+function saveLocalNow(){
+  var payload=buildPayload(), id=payload.student;
+  /* 身分已切換但尚未載入該生作品前，不把目前畫面存到別人名下 */
+  if(identityComplete(id)&&(!currentOwnerKey||identityKey(id)===currentOwnerKey)){
+    lsSet(WORK_PREFIX+identityKey(id),JSON.stringify(payload));
+  }else{
+    lsSet(DRAFT_KEY,JSON.stringify(payload));
+  }
+  return payload;
+}
+function readLocalWork(key){
+  try{
+    var item=JSON.parse(lsGet(WORK_PREFIX+key)||"null");
+    return (item&&item.work)?item:null;
+  }catch(e){return null;}
+}
+function validEndpoint(url){
+  try{
+    var u=new URL(url);
+    return u.protocol==="https:"&&u.hostname==="script.google.com";
+  }catch(e){return false;}
+}
+function endpointURL(params){
+  var base=endpoint.replace(/[?&]+$/,"");
+  var qs=new URLSearchParams(params).toString();
+  return base+(base.indexOf("?")>=0?"&":"?")+qs;
+}
+async function doSave(){
+  if(loadingWork)return;
+  var payload=saveLocalNow();
+  lastSnap=snapshotString();
+  var id=payload.student;
+  if(!identityComplete(id)){
+    setStatus("作品先存在這台電腦；輸入姓名、班級、座號後會自動存檔，換電腦也能接著做。");
+    return;
+  }
+  if(currentOwnerKey&&identityKey(id)!==currentOwnerKey){
+    setStatus("學生資料已變更，畫面還是上一位的作品；按「載入我的作品」切換到 "+identityLabel(id)+"。");
+    return;
+  }
+  if(!endpoint){
+    setStatus("已存本機 "+nowTime()+"（雲端端點已停用，老師可在「設定」恢復）");
+    return;
+  }
+  var token=++saveToken;
+  setStatus("存檔中…");
+  try{
+    var res=await fetch(endpoint,{method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)});
+    var text=await res.text(), json=null;
+    try{json=JSON.parse(text);}catch(e){}
+    if(!res.ok||(json&&json.ok===false))throw new Error("save failed");
+    if(token===saveToken)setStatus("已存檔 "+nowTime()+"（雲端）");
+  }catch(e){
+    if(token===saveToken)setStatus("已存本機 "+nowTime()+"（雲端連不上，連上後改動會再自動存）");
+  }
+}
+function forceSave(){
+  lastSnap=snapshotString();
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(doSave,350);
+}
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(doSave,900); /* 防抖：連續編輯只送最後一次 */
+}
+
+/* ---- 載入作品（雲端優先，本機備援） ---- */
+async function loadForIdentity(){
+  if(!validateIdentity(true))return;
+  var id=getIdentity(), key=identityKey(id), token=++loadToken;
+  loadingWork=true;
+  setStatus("載入 "+identityLabel(id)+" 的作品中…");
+  var cloudItem=null, cloudReached=false, cloudFailed=false;
+  if(endpoint){
+    try{
+      var res=await fetch(endpointURL({action:"load","class":id["class"],seat:id.seat,name:id.name}),
+        {cache:"no-store"});
+      var json=await res.json();
+      if(!res.ok||!json||json.ok===false)throw new Error("load failed");
+      cloudReached=true;
+      if(json.work)cloudItem={student:id,work:json.work,ideas:json.ideas||[],updatedAt:json.updatedAt};
+    }catch(e){cloudFailed=true;}
+  }
+  if(token!==loadToken)return;
+  loadingWork=false;
+  var item=cloudItem||readLocalWork(key);
+  if(item){
+    if(!workNonEmpty(item.work,item.ideas)&&currentWorkNonEmpty()&&!currentOwnerKey){
+      /* 先做了作品才填身分，而雲端/本機只有空紀錄：保留目前作品並存上去 */
+      currentOwnerKey=key;
+      setStatus(identityLabel(id)+"，作品會自動存檔。");
+      forceSave();
+      return;
+    }
+    applyWork(item.work,item.ideas);
+    currentOwnerKey=key;
+    setCaption("",identityLabel(id)+" 的作品載入了，接著做吧。",true);
+    setStatus("已載入你的作品（"+(cloudItem?"雲端":"本機")+"）"
+      +(cloudFailed?"，雲端連不上先用本機版":"")+"，改動會自動存檔。");
+    if(!cloudItem&&endpoint&&cloudReached)forceSave(); /* 本機版補傳雲端 */
+    return;
+  }
+  if(currentOwnerKey&&currentOwnerKey!==key)resetWorkEmpty();
+  currentOwnerKey=key;
+  if(cloudFailed)setStatus("雲端連不上，這台電腦也沒有你的存檔；先開始做，作品會存在本機。");
+  else setStatus(endpoint
+    ? "還沒有你的存檔，開始做吧，系統會自動存到雲端。"
+    : "還沒有你的存檔，開始做吧，作品會自動存在這台電腦。");
+  if(currentWorkNonEmpty())forceSave();else lastSnap=snapshotString();
+}
+
+/* ---- 出場順序（播放先後） ---- */
+function buildOrderList(){
+  var el=$("orderList");if(!el)return;
+  el.innerHTML="";
+  var entries=cast();
+  if(!entries.length){
+    var p=document.createElement("p");
+    p.className="order-empty";p.textContent="還沒有人物進場，拉人物進來後可在這裡排播放先後。";
+    el.appendChild(p);return;
+  }
+  var ol=document.createElement("ol");ol.className="order-list";
+  entries.forEach(function(entry,i){
+    var li=document.createElement("li");
+    var no=document.createElement("span");no.className="o-no";no.textContent=String(i+1);
+    var name=document.createElement("span");name.className="o-name";
+    name.textContent=CHARS[entry.id].name;
+    var up=document.createElement("button");up.textContent="↑ 上移";
+    up.disabled=i===0;
+    up.setAttribute("aria-label","把"+CHARS[entry.id].name+"往前移一位");
+    up.addEventListener("click",function(){moveOrder(i,-1);});
+    var down=document.createElement("button");down.textContent="↓ 下移";
+    down.disabled=i===entries.length-1;
+    down.setAttribute("aria-label","把"+CHARS[entry.id].name+"往後移一位");
+    down.addEventListener("click",function(){moveOrder(i,1);});
+    li.appendChild(no);li.appendChild(name);li.appendChild(up);li.appendChild(down);
+    ol.appendChild(li);
+  });
+  el.appendChild(ol);
+}
+function moveOrder(i,dir){
+  var entries=cast(), j=i+dir;
+  if(j<0||j>=entries.length)return;
+  stopPlay();
+  var tmp=entries[i];entries[i]=entries[j];entries[j]=tmp;
+  buildRoster();renderStage();syncPanel();
+  setCaption("","出場順序："+presentIds().map(function(id){return CHARS[id].name;}).join(" → ")
+    +"，播放時依這個先後出場。",true);
+}
+
+/* ================= 公開展示屏幕 ================= */
+var display={open:false,items:[],index:0,scenePos:0,paused:false,
+  source:"",timer:null,pollTimer:null,token:0};
+function displayScenesOf(item){
+  var out=[];
+  var work=item.work||{};
+  (work.actScenes||[]).forEach(function(scenes,act){
+    (scenes||[]).forEach(function(sc){
+      if(sc&&sc.cast&&sc.cast.length)out.push({act:act,scene:sc});
+    });
+  });
+  if(!out.length&&work.actScenes&&work.actScenes[0]&&work.actScenes[0][0])
+    out.push({act:0,scene:work.actScenes[0][0]});
+  return out;
+}
+function localDisplayItems(){
+  var items=[];
+  try{
+    for(var i=0;i<window.localStorage.length;i++){
+      var k=window.localStorage.key(i);
+      if(!k||k.indexOf(WORK_PREFIX)!==0)continue;
+      try{
+        var item=JSON.parse(window.localStorage.getItem(k)||"null");
+        if(item&&item.student&&item.work)items.push(item);
+      }catch(e){}
+    }
+  }catch(e){}
+  return items;
+}
+function sortDisplayItems(items){
+  return items.filter(function(item){return workNonEmpty(item.work,item.ideas);})
+    .sort(function(a,b){
+      var sa=a.student||{},sb=b.student||{};
+      return String(sa["class"]||"").localeCompare(String(sb["class"]||""),"zh-Hant",{numeric:true})
+        || (parseFloat(sa.seat)||0)-(parseFloat(sb.seat)||0)
+        || String(sa.name||"").localeCompare(String(sb.name||""),"zh-Hant");
+    });
+}
+async function fetchDisplayItems(){
+  if(endpoint){
+    try{
+      var res=await fetch(endpointURL({action:"list"}),{cache:"no-store"});
+      var json=await res.json();
+      if(!res.ok||!json||json.ok===false||!Array.isArray(json.items))throw new Error("list failed");
+      display.source="雲端";
+      return sortDisplayItems(json.items);
+    }catch(e){
+      display.source="本機（雲端連不上）";
+      return sortDisplayItems(localDisplayItems());
+    }
+  }
+  display.source="本機（雲端端點已停用）";
+  return sortDisplayItems(localDisplayItems());
+}
+function formatUpdated(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return "";
+  return d.toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function renderDisplay(){
+  var body=$("displayBody");
+  if(!display.items.length){
+    $("displayStudent").textContent="展示屏幕";
+    $("displayMeta").textContent="資料來源："+display.source+"・更新 "+nowTime();
+    body.innerHTML='<div class="card display-big-empty"><span class="big serif">還沒有已存檔的作品</span>'
+      +'<span class="small">學生輸入姓名、班級、座號並拉人物進場後，作品會自動存檔並出現在這裡。</span></div>';
+    return;
+  }
+  display.index=Math.max(0,Math.min(display.items.length-1,display.index));
+  var item=display.items[display.index];
+  var scenes=displayScenesOf(item);
+  display.scenePos=Math.max(0,Math.min(scenes.length-1,display.scenePos));
+  var cur=scenes[display.scenePos];
+  var sc=sanitizeScene(cur.scene,cur.act,display.scenePos); /* 展示前先清理存入的紀錄 */
+  var student=item.student||{};
+  $("displayStudent").textContent=identityLabel(student);
+  $("displayMeta").textContent="第 "+(display.index+1)+"／"+display.items.length+" 位・"
+    +ACT_NO[cur.act]+"「"+ACTS[cur.act].title+"」・"+(sc.name||"場景")
+    +(scenes.length>1?"（場景 "+(display.scenePos+1)+"／"+scenes.length+"）":"")
+    +(item.updatedAt?"・存檔 "+formatUpdated(item.updatedAt):"")
+    +"・資料來源："+display.source+"・更新 "+nowTime()
+    +(display.paused?"・已暫停":"");
+  var chars=(sc.cast||[]).map(function(entry){
+    return figuresOf(entry).map(function(f){
+      return '<g class="char" data-char="'+entry.id+'" transform="translate('
+        +(entry.x+f.dx)+','+entry.y+') scale('+entry.s+')">'
+        +charSVG(entry.id,entry.pose,f.opts)+'</g>';
+    }).join("");
+  }).join("");
+  var lines=(sc.cast||[]).map(function(entry){
+    var st=(sc.chars&&sc.chars[entry.id])||FALLBACK[entry.id];
+    var emo=emoSeqText(st);
+    return '<li><span class="d-who">'+esc(CHARS[entry.id].name)+'</span>'
+      +(emo?' <span class="d-emo">'+esc(emo)+'</span>':"")
+      +'・'+esc(actLabel(st.act))+'<br>'+esc((st.line||"").trim()||"（無台詞）")+'</li>';
+  }).join("");
+  var ideas=[];
+  (item.ideas||[]).forEach(function(arr,act){
+    (arr||[]).forEach(function(t){
+      if(t&&t.text)ideas.push('<li><span class="d-act">'+ACT_NO[act]+"「"+ACTS[act].title+'」</span><br>'
+        +esc(t.text)+'</li>');
+    });
+  });
+  body.innerHTML='<section class="display-stage"><svg viewBox="0 0 960 562" role="img" aria-label="'
+    +esc(identityLabel(student))+'的場景">'
+    +scenery(sc.bg)+'<g>'+chars+'</g>'+snowLayer()+'</svg>'
+    +'<div class="display-scene-cap"><span class="who">'+esc(sc.name||"場景")+'</span>'
+    +'<span>'+esc(ACT_NO[cur.act]+"「"+ACTS[cur.act].title+"」")+'</span></div></section>'
+    +'<div class="display-cols">'
+    +'<section class="card"><h2 class="serif">台詞與情緒</h2>'
+    +(lines?'<ul class="display-lines">'+lines+'</ul>':'<p class="display-empty">這個場景還沒有人物。</p>')
+    +'</section>'
+    +'<section class="card"><h2 class="serif">想一想</h2>'
+    +(ideas.length?'<ul class="display-ideas">'+ideas.join("")+'</ul>'
+      :'<p class="display-empty">還沒有寫下想法。</p>')
+    +'</section></div>';
+  /* 補上表情、情緒標籤與台詞泡泡 */
+  body.querySelectorAll(".display-stage .char").forEach(function(el){
+    var id=el.getAttribute("data-char");
+    var st=(sc.chars&&sc.chars[id])||FALLBACK[id];
+    var face=el.querySelector(".face");
+    if(face)face.innerHTML=faceSVG(st.expr);
+    var tag=el.querySelector(".emo-tag");
+    if(tag){
+      var list=emosOf(st);
+      if(!list.length){tag.style.display="none";}
+      else{
+        var plain=list.map(function(eid){return emoOf(eid).label;}).join(" → ");
+        var w=Math.max(64,plain.length*16.5+26);
+        tag.querySelector("rect").setAttribute("width",w);
+        var textEl=tag.querySelector("text");
+        textEl.setAttribute("x",w/2);textEl.textContent=plain;
+      }
+    }
+    var bubble=el.querySelector(".bubble");
+    if(bubble){
+      bubble.innerHTML=bubbleSVG(st.line);
+      bubble.classList.toggle("show",!!(st.line||"").trim());
+    }
+  });
+}
+function scheduleDisplay(){
+  clearTimeout(display.timer);
+  if(!display.open||display.paused||!display.items.length)return;
+  display.timer=setTimeout(function(){
+    var scenes=displayScenesOf(display.items[display.index]);
+    if(display.scenePos<scenes.length-1)display.scenePos++;
+    else{display.index=(display.index+1)%display.items.length;display.scenePos=0;}
+    renderDisplay();scheduleDisplay();
+  },9000);
+}
+async function refreshDisplay(keepCurrent){
+  var token=++display.token;
+  var currentKey=null;
+  if(keepCurrent&&display.items[display.index]&&display.items[display.index].student)
+    currentKey=identityKey(display.items[display.index].student);
+  var items=await fetchDisplayItems();
+  if(token!==display.token||!display.open)return;
+  display.items=items;
+  if(currentKey){
+    var found=items.findIndex(function(item){
+      return item.student&&identityKey(item.student)===currentKey;
+    });
+    if(found>=0)display.index=found;
+  }else{display.index=0;display.scenePos=0;}
+  renderDisplay();scheduleDisplay();
+}
+function openDisplay(){
+  stopPlay();
+  saveLocalNow(); /* 展示前先把目前作品存好，輪播才看得到最新版 */
+  display.open=true;display.paused=false;
+  $("btnDisplayPause").textContent="暫停";
+  $("btnDisplayPause").setAttribute("aria-pressed","false");
+  $("displayOverlay").hidden=false;
+  document.body.style.overflow="hidden";
+  try{
+    var p=$("displayOverlay").requestFullscreen&&$("displayOverlay").requestFullscreen();
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+  refreshDisplay(false);
+  clearInterval(display.pollTimer);
+  display.pollTimer=setInterval(function(){refreshDisplay(true);},60000);
+}
+function closeDisplay(){
+  display.open=false;
+  clearTimeout(display.timer);clearInterval(display.pollTimer);
+  $("displayOverlay").hidden=true;
+  document.body.style.overflow="";
+  try{
+    if(document.fullscreenElement)document.exitFullscreen();
+  }catch(e){}
+}
+function stepDisplayStudent(dir){
+  if(!display.items.length)return;
+  display.index=(display.index+dir+display.items.length)%display.items.length;
+  display.scenePos=0;
+  renderDisplay();scheduleDisplay();
+}
+
+/* ---- 初始化身分／端點／事件 ---- */
+function initCloud(){
+  var params=new URLSearchParams(window.location.search);
+  /* 端點只能由老師在設定區填入，不接受網址參數指定，避免學生資料被導向別的伺服器 */
+  var storedEndpoint=lsGet(EP_KEY);
+  if(storedEndpoint===null)endpoint=DEFAULT_ENDPOINT;
+  else if(!storedEndpoint.trim())endpoint=""; /* 老師在設定區清空＝本機模式 */
+  else endpoint=validEndpoint(storedEndpoint.trim())?storedEndpoint.trim():DEFAULT_ENDPOINT;
+  $("endpointInput").value=endpoint;
+  try{
+    var savedId=JSON.parse(lsGet(ID_KEY)||"null");
+    if(savedId){
+      $("idName").value=savedId.name||"";
+      $("idClass").value=savedId["class"]||"";
+      $("idSeat").value=savedId.seat||"";
+    }
+  }catch(e){}
+  lastSnap=snapshotString();
+
+  ["idName","idClass","idSeat"].forEach(function(elId){
+    $(elId).addEventListener("input",function(){
+      this.classList.remove("invalid");
+      lsSet(ID_KEY,JSON.stringify(getIdentity())); /* 自動記住身分 */
+      clearTimeout(identityTimer);
+      var id=getIdentity();
+      if(!identityComplete(id))return;
+      if(!currentOwnerKey){
+        identityTimer=setTimeout(loadForIdentity,900); /* 填齊後自動載入 */
+      }else if(identityKey(id)!==currentOwnerKey){
+        setStatus("學生資料已變更，畫面還是上一位的作品；按「載入我的作品」切換到 "+identityLabel(id)+"。");
+      }
+    });
+  });
+  $("btnLoadWork").addEventListener("click",loadForIdentity);
+  $("btnDisplay").addEventListener("click",openDisplay);
+  $("btnDisplayClose").addEventListener("click",closeDisplay);
+  $("btnDisplayPrev").addEventListener("click",function(){stepDisplayStudent(-1);});
+  $("btnDisplayNext").addEventListener("click",function(){stepDisplayStudent(1);});
+  $("btnDisplayRefresh").addEventListener("click",function(){refreshDisplay(true);});
+  $("btnDisplayPause").addEventListener("click",function(){
+    display.paused=!display.paused;
+    this.textContent=display.paused?"繼續播放":"暫停";
+    this.setAttribute("aria-pressed",display.paused?"true":"false");
+    renderDisplay();scheduleDisplay();
+  });
+  $("btnSettings").addEventListener("click",function(){
+    var panel=$("settingsPanel");
+    panel.hidden=!panel.hidden;
+    this.setAttribute("aria-expanded",panel.hidden?"false":"true");
+    if(!panel.hidden)$("endpointInput").focus();
+  });
+  $("btnSaveEndpoint").addEventListener("click",function(){
+    var value=$("endpointInput").value.trim();
+    if(value&&!validEndpoint(value)){
+      setStatus("端點要是 Apps Script 部署網址（https://script.google.com/macros/s/…/exec），請檢查後再儲存。");
+      $("endpointInput").focus();
+      return;
+    }
+    endpoint=value;
+    lsSet(EP_KEY,value); /* 存空字串代表停用雲端，重新整理仍是本機模式 */
+    if(!value){
+      setStatus("已清除雲端端點，作品改存這台電腦（本機模式）。");
+      return;
+    }
+    setStatus("雲端端點已儲存，之後作品會存到老師的 Google 試算表。");
+    if(identityComplete(getIdentity())){
+      if(currentWorkNonEmpty())forceSave(); /* 目前作品直接上傳，不被舊存檔蓋掉 */
+      else loadForIdentity();
+    }
+  });
+  $("btnNewClass").addEventListener("click",function(){
+    $("newClassConfirm").classList.add("show");
+  });
+  $("btnNewClassNo").addEventListener("click",function(){
+    $("newClassConfirm").classList.remove("show");
+  });
+  $("btnNewClassYes").addEventListener("click",function(){
+    $("newClassConfirm").classList.remove("show");
+    resetWorkEmpty(); /* 只清本機畫面與想法，不刪雲端已存資料 */
+    $("idName").value="";$("idClass").value="";$("idSeat").value="";
+    ["idName","idClass","idSeat"].forEach(function(elId){$(elId).classList.remove("invalid");});
+    lsDel(ID_KEY);lsDel(DRAFT_KEY);
+    currentOwnerKey=null;
+    lastSnap=snapshotString();
+    setStatus("已開始新一班：畫面清空，請下一位學生輸入姓名、班級、座號。雲端已存作品未刪除。");
+    $("idName").focus();
+  });
+  window.addEventListener("beforeunload",function(){saveLocalNow();});
+
+  /* 自動存檔偵測：人物、場景、背景、表情、情緒順序、動作、台詞、出場順序有變就存 */
+  setInterval(function(){
+    if(loadingWork)return;
+    var snap=snapshotString();
+    if(snap!==lastSnap){lastSnap=snap;scheduleSave();}
+  },1200);
+
+  var id=getIdentity();
+  if(identityComplete(id)){
+    loadForIdentity(); /* 記住的身分：自動載入接著做 */
+  }else{
+    try{
+      var draft=JSON.parse(lsGet(DRAFT_KEY)||"null");
+      if(draft&&draft.work&&workNonEmpty(draft.work,draft.ideas)){
+        applyWork(draft.work,draft.ideas);
+        setStatus("已接續這台電腦上未完成的作品；輸入姓名、班級、座號後會自動存檔。");
+      }
+    }catch(e){}
+  }
+  if(params.get("display")==="1")openDisplay();
+}
+
+/* ================= 啟動 ================= */
+buildOpts("exprOpts",EXPRESSIONS,"expr");
+buildEmoOpts();
+buildOpts("actOpts",ACTIONS,"act");
+buildTray();
+buildBgOpts();
+$("fullText").innerHTML=SEGMENTS.map(function(s){
+  return '<span class="seg">'+esc(s)+'</span>';
+}).join("");
+if("speechSynthesis" in window){
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged=pickVoice;
+  setTimeout(pickVoice,600);
+}else{
+  var vh=$("voiceHint");vh.hidden=false;
+  vh.textContent="小提示：此瀏覽器不支援語音朗讀，台詞泡泡與動畫仍可正常使用。";
+}
+gotoAct(0);
+initCloud();
+</script>
+</body>
+</html>
