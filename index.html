@@ -274,6 +274,65 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
 .display-big-empty .big{display:block;font-size:clamp(26px,4vw,38px);font-weight:700;margin-bottom:10px}
 .display-big-empty .small{color:var(--muted);font-size:18px;line-height:1.7}
 
+/* 同學互評區 */
+.peer-card{margin-top:16px}
+.peer-card h2{font-size:24px}
+.peer-intro{color:var(--muted);font-size:16.5px;line-height:1.7;margin:0 0 10px;max-width:62em}
+.peer-reviewer{font-size:17px;font-weight:700;margin:0 0 14px}
+.peer-reviewer .warn{color:var(--red)}
+.peer-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:14px}
+.peer-pick select{font:inherit;font-size:19px;padding:9px 14px;border-radius:10px;min-height:50px;
+  border:1px solid var(--line);background:var(--btn);color:var(--btn-ink);
+  width:min(360px,100%);max-width:100%}
+.peer-pick select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.peer-status{color:var(--muted);font-size:15.5px;padding-bottom:12px;line-height:1.5}
+.peer-preview-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px}
+.peer-preview-head strong{font-size:21px;letter-spacing:.04em}
+.peer-preview-head .scene-pos{color:var(--muted);font-size:15.5px}
+.peer-preview-btns{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.peer-preview-btns button{font-size:16px;min-height:46px;padding:7px 16px}
+.peer-preview-btns button:disabled{opacity:.42;cursor:not-allowed}
+.peer-form{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.peer-form h3,.peer-teacher h3{margin:0 0 12px;font-size:20px;letter-spacing:.08em}
+.rate-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-bottom:10px}
+.rate-label{flex:1 1 300px;font-size:18px;line-height:1.55}
+.rate-label small{display:block;color:var(--muted);font-size:14.5px}
+.stars{display:flex;gap:2px}
+.star{min-width:48px;min-height:48px;padding:2px 4px;font-size:32px;line-height:1;
+  border:none;background:transparent;color:var(--muted)}
+.star:hover{border:none;color:var(--gold)}
+.star.on{color:var(--gold)}
+.rate-value{font-weight:700;color:var(--red);font-size:17px;min-width:52px}
+.fb-field{margin-top:16px}
+.fb-field label{display:block;font-size:18px;font-weight:700;line-height:1.55;margin-bottom:6px}
+.fb-field label small{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
+.fb-field .req{color:var(--red)}
+.fb-count{color:var(--muted);font-size:14.5px;text-align:right;margin-top:4px}
+.fb-count.short{color:var(--red);font-weight:700}
+.peer-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.peer-note{color:var(--muted);font-size:15px;line-height:1.65;margin:0}
+.peer-teacher{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.peer-teacher-btns{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;margin-bottom:10px}
+.peer-teacher-btns .id-field input{width:200px}
+.peer-teacher-btns button:disabled{opacity:.42;cursor:not-allowed}
+.fb-summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.fb-summary span{border:1px solid var(--line);border-radius:999px;padding:6px 16px;
+  background:var(--panel2);font-size:16px}
+.fb-summary b{color:var(--red)}
+.fb-avg-list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px}
+.fb-avg-list li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;
+  background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:16.5px}
+.fb-avg-list .who{font-weight:700;font-size:17.5px}
+.fb-avg-list .nums{color:var(--muted)}
+.fb-avg-list .nums b{color:var(--ink)}
+.fb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fb-list li{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.fb-list .fb-head{font-weight:700;font-size:16.5px;line-height:1.6}
+.fb-list .fb-head .when{color:var(--muted);font-weight:400;font-size:14.5px}
+.fb-list .fb-scores{color:var(--gold);font-weight:700;font-size:15.5px;margin:2px 0 6px}
+.fb-list p{margin:4px 0;font-size:16.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.fb-list p b{color:var(--teal)}
+
 /* ===== SVG characters ===== */
 .char{cursor:grab;touch-action:none}
 .char.dragging{cursor:grabbing;filter:drop-shadow(0 12px 10px rgba(29,42,48,.35))}
@@ -371,7 +430,7 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
     </div>
     <div class="steps" aria-hidden="true">
       <span><b>1</b>填姓名班級座號</span><span><b>2</b>拉人物進場</span>
-      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span><span><b>5</b>按「完成送出」</span>
+      <span><b>3</b>點人物編輯</span><span><b>4</b>播放整幕</span><span><b>5</b>按「完成送出」</span><span><b>6</b>同學互評</span>
     </div>
   </header>
 
@@ -417,12 +476,28 @@ footer{color:var(--muted);font-size:15px;margin-top:18px;line-height:1.8}
              以 text/plain 送出避免 CORS preflight，回 {ok:true}
         GET  ?action=load&class=&seat=&name=  回 {ok:true, work, ideas}
         GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
+        POST JSON {action:'feedback', reviewer:{name,class,seat}, target:{name,class,seat},
+                   scores:{emotion,line,scene}, texts:{like,learn,suggest}, createdAt}
+             同一評者評同一位同學再次送出視為更新（覆蓋），回 {ok:true}
+        POST JSON {action:'feedback-list', key:老師密碼}
+                                       後端驗證老師密碼正確才回 {ok:true, items:[{reviewer,target,scores,texts,createdAt}]}；
+                                       密碼錯誤回 {ok:false}。密碼只存在後端，不寫入網頁程式，也不放網址參數；
+                                       設定方式：Apps Script 指令碼屬性 TEACHER_KEY 存一組老師專用密碼，
+                                       後端比對 key 與 TEACHER_KEY 相同才回傳互評資料
         身分唯一鍵 = 班級＋座號＋姓名 -->
       <pre class="protocol">後端協定（Apps Script 依此實作，試算表以「班級＋座號＋姓名」為唯一鍵）：
 POST JSON {action:'save', student:{name,class,seat}, work:{...}, ideas:[...], updatedAt}
      以 text/plain 送出避免 CORS preflight，回 {ok:true}
 GET  ?action=load&amp;class=&amp;seat=&amp;name=  回 {ok:true, work, ideas}
-GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}</pre>
+GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
+POST JSON {action:'feedback', reviewer:{name,class,seat}, target:{name,class,seat},
+           scores:{emotion,line,scene}, texts:{like,learn,suggest}, createdAt}
+     同一評者評同一位同學再次送出視為更新（覆蓋），回 {ok:true}
+POST JSON {action:'feedback-list', key:老師密碼}
+                                       後端驗證老師密碼正確才回 {ok:true, items:[{reviewer,target,scores,texts,createdAt}]}；
+                                       密碼錯誤回 {ok:false}。密碼只存在後端，不寫入網頁程式，也不放網址參數；
+                                       設定方式：Apps Script 指令碼屬性 TEACHER_KEY 存一組老師專用密碼，
+                                       後端比對 key 與 TEACHER_KEY 相同才回傳互評資料</pre>
     </div>
   </section>
 
@@ -556,11 +631,107 @@ GET  ?action=list                     回 {ok:true, items:[{student, work, ideas
     </aside>
   </div>
 
+  <section class="card peer-card" id="peerReview" aria-label="同學互評區">
+    <h2 class="serif">同學互評</h2>
+    <p class="peer-intro">看一位同學的作品，給他回饋：先選同學，預覽或播放他的作品，再評分、寫下你的想法。回饋會送到老師那裡，幫助老師了解大家的學習；同一位同學再評一次，新的回饋會更新舊的。</p>
+    <p class="peer-reviewer" id="fbReviewer">評者：請先在上方填好姓名、班級、座號。</p>
+    <div class="peer-pick">
+      <label class="id-field"><span>選擇要評的同學</span>
+        <select id="fbTarget" aria-label="選擇要評的同學">
+          <option value="">（讀取同學名單中…）</option>
+        </select>
+      </label>
+      <button id="btnFbRefresh">重新整理名單</button>
+      <span class="peer-status" id="fbListStatus" role="status"></span>
+    </div>
+
+    <div id="fbPreview" hidden>
+      <div class="peer-preview-head">
+        <strong id="fbPreviewTitle"></strong>
+        <span class="scene-pos" id="fbSceneLabel"></span>
+        <div class="peer-preview-btns">
+          <button id="btnFbPrevScene">← 上一場景</button>
+          <button id="btnFbPlay">▶ 播放作品</button>
+          <button id="btnFbNextScene">下一場景 →</button>
+        </div>
+      </div>
+      <div class="display-stage" id="fbStage"></div>
+      <div class="display-cols">
+        <section class="card"><h2 class="serif">台詞與情緒</h2><div id="fbLines"></div></section>
+        <section class="card"><h2 class="serif">想一想</h2><div id="fbIdeas"></div></section>
+      </div>
+    </div>
+
+    <div class="peer-form">
+      <h3 class="serif">寫回饋</h3>
+      <div class="rate-row">
+        <span class="rate-label">表情與情緒符合原文程度<small>人物表情、情緒順序，貼不貼近原文的感覺？（1 分最低，5 分最高）</small></span>
+        <span class="stars" data-rate="emotion" role="group" aria-label="表情與情緒符合原文程度，1到5分"></span>
+        <span class="rate-value" id="fbScoreEmotion">未評分</span>
+      </div>
+      <div class="rate-row">
+        <span class="rate-label">台詞創意與貼切程度<small>台詞有沒有自己的詮釋，又貼合人物與情境？</small></span>
+        <span class="stars" data-rate="line" role="group" aria-label="台詞創意與貼切程度，1到5分"></span>
+        <span class="rate-value" id="fbScoreLine">未評分</span>
+      </div>
+      <div class="rate-row">
+        <span class="rate-label">場景安排完整程度<small>三幕場景、人物進場與背景，安排得完整嗎？</small></span>
+        <span class="stars" data-rate="scene" role="group" aria-label="場景安排完整程度，1到5分"></span>
+        <span class="rate-value" id="fbScoreScene">未評分</span>
+      </div>
+
+      <div class="fb-field">
+        <label for="fbLike">我最喜歡的地方 <span class="req" aria-hidden="true">*</span>
+          <small>必填，至少寫 10 個字：哪個場景、表情、情緒或台詞讓你印象最深？為什麼？</small></label>
+        <textarea id="fbLike" rows="3" maxlength="300" aria-required="true"
+          placeholder="例：我最喜歡第二幕金陵客拉張岱同飲的地方，情緒從驚訝變溫暖，很像原文「見余大喜」……"></textarea>
+        <div class="fb-count" id="fbLikeCount">0／300 字（至少 10 字）</div>
+      </div>
+      <div class="fb-field">
+        <label for="fbLearn">我學到了什麼／對原文的新理解
+          <small>看完同學的詮釋，你對《湖心亭看雪》有什麼新的想法？</small></label>
+        <textarea id="fbLearn" rows="3" maxlength="300"
+          placeholder="例：原來「痴」不只是傻，是張岱真的很愛雪……"></textarea>
+        <div class="fb-count" id="fbLearnCount">0／300 字</div>
+      </div>
+      <div class="fb-field">
+        <label for="fbSuggest">給同學的一個建議
+          <small>一個具體、友善的建議：哪裡再調整會更好？</small></label>
+        <textarea id="fbSuggest" rows="2" maxlength="300"
+          placeholder="例：第三幕舟子的台詞可以再加一點感慨，點題會更明顯……"></textarea>
+        <div class="fb-count" id="fbSuggestCount">0／300 字</div>
+      </div>
+
+      <div class="peer-actions">
+        <button class="btn-submit" id="btnFbSubmit">送出回饋</button>
+        <p class="peer-note">送出前請確認三項都評了分、「最喜歡的地方」至少 10 個字。</p>
+      </div>
+      <p class="submit-msg" id="fbMsg" role="alert" hidden></p>
+    </div>
+
+    <div class="peer-teacher teacher-only" id="fbTeacher" hidden>
+      <h3 class="serif">互評統計（老師）</h3>
+      <p class="peer-intro">讀取統計需輸入老師密碼，由雲端後端驗證後才回傳全班互評資料；密碼不會寫在網頁裡，也不會存在這台電腦上。密碼設定方式：更新 Apps Script 後端時，在後端設定一組老師專用密碼（例如指令碼屬性 TEACHER_KEY），這裡輸入同一組即可；後端未更新前會顯示讀不到，不會假裝成功。</p>
+      <div class="peer-teacher-btns">
+        <label class="id-field"><span>老師密碼</span>
+          <input id="fbTeacherKey" type="password" autocomplete="off"
+            placeholder="輸入老師密碼" aria-label="老師密碼，讀取互評統計用">
+        </label>
+        <button id="btnFbStats">讀取互評統計</button>
+        <button id="btnFbCsv" disabled>下載 CSV（行動研究分析）</button>
+        <span class="peer-status" id="fbStatsStatus" role="status"></span>
+      </div>
+      <div class="fb-summary" id="fbSummary"></div>
+      <ul class="fb-avg-list" id="fbAverages"></ul>
+      <ul class="fb-list" id="fbList"></ul>
+    </div>
+  </section>
+
   <section class="card fulltext">
     <h2 class="serif">原文全文</h2>
     <p class="serif" id="fullText"></p>
   </section>
-  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。做完按上方紅色「完成送出」，看到「已送出！老師收到了」就是交出去了；送出後再改動會繼續自動存檔，也可以再按一次送出。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
+  <footer>操作方式：老師投影，學生口頭指揮或上台操作。一幕可以有好幾個場景（每一幕最多6個）：按「＋ 增加場景」開新場景，點場景名稱改名（例如「上船」「亭上飲酒」），可複製場景接著做連續動作，也可刪除場景（會先確認，至少保留一個）；每個場景可選背景（雪夜湖面、湖心亭上、小舟上、長堤雪地）。從下方「人物區」把人物拉進場景（或點一下加入），場景裡的人物可拖動位置，拖回人物區或按「移出這個場景」就離場，移出後可再拉回來；同一人物不會在同一場景重複加入。情緒一開始是空白，由學生自己加：可以複選，依點選先後編號，播放時逐個亮起，看得出情緒轉折。三幕、每個場景一開始都是空舞台，人物全部由學生自己放；三幕與各場景各自保留人物、位置、背景與設定，切換不會互相覆蓋，「清空本場景」只清目前場景。「播放這一幕」依場景順序連續播放，場景演完自動換下一個；「只播目前場景」只演現在這一個。播放只演在場的人物，依「出場順序」先後出場（可用上移／下移調整），聲音唸完才換下一位。「想一想」維持每幕一份、每幕最多10則，台詞最多100字。學生先在上方輸入姓名、班級、座號（不用代碼），人物、場景、台詞與想法會自動存檔；換電腦輸入相同資料按「載入我的作品」或等自動載入，就能接著做。做完按上方紅色「完成送出」，看到「已送出！老師收到了」就是交出去了；送出後再改動會繼續自動存檔，也可以再按一次送出。作品自動存到老師的 Google 試算表；「展示屏幕」輪播大家的作品（網址加 ?display=1 也可）。做完作品到下方「同學互評」：選一位同學預覽或播放他的作品，給表情情緒、台詞、場景三項 1–5 分，再寫最喜歡的地方（至少10字）、學到了什麼與一個建議，按「送出回饋」送到老師那裡；同一位同學再評一次會更新舊回饋。清空舞台、刪除場景或刪除想法只影響自己目前的作品，不會刪掉別人的資料。</footer>
 </div>
 
 <script>
@@ -1766,6 +1937,14 @@ $("btnShowAll").addEventListener("click",function(){
         以 text/plain 送出避免 CORS preflight，回 {ok:true}
    GET  ?action=load&class=&seat=&name=  回 {ok:true, work, ideas}
    GET  ?action=list                     回 {ok:true, items:[{student, work, ideas, updatedAt}]}
+   POST JSON {action:'feedback', reviewer:{name,class,seat}, target:{name,class,seat},
+              scores:{emotion,line,scene}, texts:{like,learn,suggest}, createdAt}
+        同一評者評同一位同學再次送出視為更新（覆蓋），回 {ok:true}
+   POST JSON {action:'feedback-list', key:老師密碼}
+                                       後端驗證老師密碼正確才回 {ok:true, items:[{reviewer,target,scores,texts,createdAt}]}；
+                                       密碼錯誤回 {ok:false}。密碼只存在後端，不寫入網頁程式，也不放網址參數；
+                                       設定方式：Apps Script 指令碼屬性 TEACHER_KEY 存一組老師專用密碼，
+                                       後端比對 key 與 TEACHER_KEY 相同才回傳互評資料
    端點預設寫在程式裡；學生畫面不顯示設定區與「開始新一班」，
    只有網址加 ?teacher=1（且非展示模式）才出現老師功能，學生無法清空或更換端點。
    離線時作品先存 localStorage，本機功能照常。 */
@@ -2358,6 +2537,479 @@ function stepDisplayStudent(dir){
   renderDisplay();scheduleDisplay();
 }
 
+/* ================= 同學互評區 =================
+   學生選一位同學的作品預覽／播放，給三項 1–5 分＋三段文字回饋，
+   送到同一 Google 端點（action:'feedback'），供老師行動研究分析；
+   老師模式（?teacher=1）可看統計並下載 CSV（action:'feedback-list'）。
+   後端未支援 feedback 前，回應不是明確 {ok:true} 就視為失敗並明確提示，
+   不假裝送出成功。防灌：文字每欄上限300字、「最喜歡的地方」至少10字。 */
+var FB_MAX_TEXT=300, FB_MIN_LIKE=10;
+var fb={allItems:[],loaded:false,loadFailed:false,item:null,scenePos:0,scores:{emotion:0,line:0,scene:0},
+  submitting:false,playing:false,playToken:0,statsItems:null};
+function isTestStudent(student){
+  var s=String((student&&student["class"])||"")+" "+String((student&&student.name)||"");
+  return /測試|test/i.test(s);
+}
+function updateFbReviewer(){
+  var el=$("fbReviewer");if(!el)return;
+  var id=getIdentity();
+  if(identityComplete(id)){
+    el.innerHTML="評者：<b>"+esc(identityLabel(id))+"</b>（沿用上方學生資料）";
+  }else{
+    el.innerHTML='評者：<span class="warn">請先在上方填好姓名、班級、座號</span>，才能送出回饋。';
+  }
+  renderFbOptions(); /* 身分變了，自己要從名單移除（或放回） */
+}
+function fbTargetOptions(){
+  var id=getIdentity(), selfKey=identityComplete(id)?identityKey(id):null;
+  return fb.allItems.filter(function(item){
+    if(!item.student||isTestStudent(item.student))return false;
+    if(selfKey&&identityKey(item.student)===selfKey)return false;
+    return true;
+  });
+}
+function renderFbOptions(){
+  var sel=$("fbTarget");if(!sel)return;
+  var prev=sel.value, opts=fbTargetOptions();
+  sel.innerHTML="";
+  var first=document.createElement("option");
+  first.value="";
+  first.textContent=opts.length?"— 選擇一位同學 —"
+    :(fb.loadFailed?"（名單讀取失敗，請重新整理）"
+      :fb.loaded?"（目前沒有可評的同學作品）":"（讀取同學名單中…）");
+  sel.appendChild(first);
+  opts.forEach(function(item){
+    var o=document.createElement("option");
+    o.value=identityKey(item.student);
+    o.textContent=identityLabel(item.student);
+    sel.appendChild(o);
+  });
+  if(prev&&opts.some(function(item){return identityKey(item.student)===prev;})){
+    sel.value=prev;
+  }else if(prev){
+    sel.value="";
+    selectFbTarget(""); /* 原選的同學不在名單了（例如變成自己），清掉預覽 */
+  }
+}
+async function loadFbTargets(){
+  var status=$("fbListStatus"), btn=$("btnFbRefresh");
+  if(status)status.textContent="讀取同學名單中…";
+  if(btn)btn.disabled=true;
+  try{
+    var res=await fetch(endpointURL({action:"list"}),{cache:"no-store"});
+    var json=await res.json();
+    if(!res.ok||!json||json.ok===false||!Array.isArray(json.items))
+      throw new Error("list failed");
+    fb.allItems=sortDisplayItems(json.items);
+    fb.loaded=true;fb.loadFailed=false;
+    renderFbOptions();
+    var n=fbTargetOptions().length;
+    if(status)status.textContent=n?("共 "+n+" 位同學可評（不含自己）"):"雲端還沒有其他同學的作品。";
+  }catch(e){
+    fb.loadFailed=true;
+    if(status)status.textContent="名單讀取失敗（雲端連不上），請按「重新整理名單」再試。";
+    var sel=$("fbTarget");
+    if(sel&&!fb.allItems.length)
+      sel.innerHTML='<option value="">（名單讀取失敗，請重新整理）</option>';
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+function selectFbTarget(key){
+  stopFbPlay();
+  fb.item=key?fb.allItems.filter(function(item){
+    return item.student&&identityKey(item.student)===key;
+  })[0]||null:null;
+  fb.scenePos=0;
+  $("fbPreview").hidden=!fb.item;
+  if(fb.item)renderFbPreview();
+}
+function renderFbPreview(){
+  if(!fb.item)return;
+  var scenes=displayScenesOf(fb.item);
+  fb.scenePos=Math.max(0,Math.min(scenes.length-1,fb.scenePos));
+  var cur=scenes[fb.scenePos];
+  var sc=sanitizeScene(cur.scene,cur.act,fb.scenePos);
+  $("fbPreviewTitle").textContent=identityLabel(fb.item.student)+" 的作品";
+  $("fbSceneLabel").textContent=ACT_NO[cur.act]+"「"+ACTS[cur.act].title+"」・"
+    +(sc.name||"場景")+"（場景 "+(fb.scenePos+1)+"／"+scenes.length+"）";
+  $("btnFbPrevScene").disabled=fb.scenePos<=0;
+  $("btnFbNextScene").disabled=fb.scenePos>=scenes.length-1;
+  var chars=(sc.cast||[]).map(function(entry){
+    return figuresOf(entry).map(function(f){
+      return '<g class="char" data-char="'+entry.id+'" transform="translate('
+        +(entry.x+f.dx)+','+entry.y+') scale('+entry.s+')">'
+        +charSVG(entry.id,entry.pose,f.opts)+'</g>';
+    }).join("");
+  }).join("");
+  $("fbStage").innerHTML='<svg viewBox="0 0 960 562" role="img" aria-label="'
+    +esc(identityLabel(fb.item.student))+'的場景">'
+    +scenery(sc.bg)+'<g>'+chars+'</g>'+snowLayer()+'</svg>'
+    +'<div class="display-scene-cap"><span class="who">'+esc(sc.name||"場景")+'</span>'
+    +'<span>'+esc(ACT_NO[cur.act]+"「"+ACTS[cur.act].title+"」")+'</span></div>';
+  $("fbStage").querySelectorAll(".char").forEach(function(el){
+    var id=el.getAttribute("data-char");
+    var st=(sc.chars&&sc.chars[id])||FALLBACK[id];
+    var face=el.querySelector(".face");
+    if(face)face.innerHTML=faceSVG(st.expr);
+    var tag=el.querySelector(".emo-tag");
+    if(tag){
+      var list=emosOf(st);
+      if(!list.length){tag.style.display="none";}
+      else{
+        var plain=list.map(function(eid){return emoOf(eid).label;}).join(" → ");
+        var w=Math.max(64,plain.length*16.5+26);
+        tag.querySelector("rect").setAttribute("width",w);
+        var textEl=tag.querySelector("text");
+        textEl.setAttribute("x",w/2);textEl.textContent=plain;
+      }
+    }
+    var bubble=el.querySelector(".bubble");
+    if(bubble){
+      bubble.innerHTML=bubbleSVG(st.line);
+      bubble.classList.toggle("show",!!(st.line||"").trim());
+    }
+  });
+  var lines=(sc.cast||[]).map(function(entry){
+    var st=(sc.chars&&sc.chars[entry.id])||FALLBACK[entry.id];
+    var emo=emoSeqText(st);
+    return '<li><span class="d-who">'+esc(CHARS[entry.id].name)+'</span>'
+      +(emo?' <span class="d-emo">'+esc(emo)+'</span>':"")
+      +'・'+esc(actLabel(st.act))+'<br>'+esc((st.line||"").trim()||"（無台詞）")+'</li>';
+  }).join("");
+  $("fbLines").innerHTML=lines
+    ? '<ul class="display-lines">'+lines+'</ul>'
+    : '<p class="display-empty">這個場景還沒有人物。</p>';
+  var ideas=[];
+  (fb.item.ideas||[]).forEach(function(arr,act){
+    limitIdeas(arr).forEach(function(t){
+      if(t&&t.text)ideas.push('<li><span class="d-act">'+ACT_NO[act]+"「"+ACTS[act].title+'」</span><br>'
+        +esc(String(t.text).slice(0,300))+'</li>');
+    });
+  });
+  $("fbIdeas").innerHTML=ideas.length
+    ? '<ul class="display-ideas">'+ideas.join("")+'</ul>'
+    : '<p class="display-empty">還沒有寫下想法。</p>';
+}
+function stopFbPlay(){
+  fb.playToken++;
+  if(fb.playing)stopSpeak();
+  fb.playing=false;
+  var btn=$("btnFbPlay");
+  if(btn)btn.textContent="▶ 播放作品";
+}
+async function playFbWork(){
+  if(!fb.item)return;
+  if(fb.playing){stopFbPlay();return;}
+  stopPlay(); /* 不要和自己作品的播放同時出聲 */
+  fb.playing=true;
+  var token=++fb.playToken;
+  $("btnFbPlay").textContent="■ 停止播放";
+  var scenes=displayScenesOf(fb.item);
+  for(var i=0;i<scenes.length;i++){
+    if(token!==fb.playToken)return;
+    fb.scenePos=i;
+    renderFbPreview();
+    var sc=sanitizeScene(scenes[i].scene,scenes[i].act,i);
+    var castArr=sc.cast||[];
+    if(!castArr.length){
+      await new Promise(function(r){setTimeout(r,1200);});
+      continue;
+    }
+    for(var j=0;j<castArr.length;j++){
+      if(token!==fb.playToken)return;
+      var entry=castArr[j];
+      var st=(sc.chars&&sc.chars[entry.id])||FALLBACK[entry.id];
+      var line=(st.line||"").trim();
+      var minDur=Math.max(2200,line.length*300+800);
+      var wait=new Promise(function(r){setTimeout(r,minDur);});
+      await Promise.all([wait,speakLine(entry.id,line)]);
+    }
+  }
+  if(token===fb.playToken)stopFbPlay();
+}
+function buildFbStars(){
+  document.querySelectorAll(".stars[data-rate]").forEach(function(group){
+    var key=group.getAttribute("data-rate");
+    for(var n=1;n<=5;n++){
+      (function(score){
+        var b=document.createElement("button");
+        b.type="button";b.className="star";b.textContent="☆";
+        b.setAttribute("aria-label",score+" 分");
+        b.setAttribute("aria-pressed","false");
+        b.addEventListener("click",function(){
+          fb.scores[key]=score;
+          syncFbStars(key);
+          hideFbMessage();
+        });
+        group.appendChild(b);
+      })(n);
+    }
+  });
+}
+function syncFbStars(key){
+  var group=document.querySelector('.stars[data-rate="'+key+'"]');
+  if(!group)return;
+  var score=fb.scores[key];
+  group.querySelectorAll(".star").forEach(function(b,i){
+    var on=i<score;
+    b.classList.toggle("on",on);
+    b.textContent=on?"★":"☆";
+    b.setAttribute("aria-pressed",i===score-1?"true":"false");
+  });
+  var labelId={emotion:"fbScoreEmotion",line:"fbScoreLine",scene:"fbScoreScene"}[key];
+  $(labelId).textContent=score?score+"／5 分":"未評分";
+}
+function fbText(id){return $(id).value.trim().slice(0,FB_MAX_TEXT);}
+function syncFbCount(inputId,countId,minLen){
+  var len=$(inputId).value.trim().length;
+  var el=$(countId);
+  el.textContent=len+"／"+FB_MAX_TEXT+" 字"+(minLen?"（至少 "+minLen+" 字）":"");
+  el.classList.toggle("short",!!minLen&&len>0&&len<minLen);
+}
+function showFbMessage(text,ok){
+  var el=$("fbMsg");
+  el.textContent=text;
+  el.className="submit-msg "+(ok?"ok":"err");
+  el.hidden=false;
+}
+function hideFbMessage(){$("fbMsg").hidden=true;}
+async function submitFeedback(){
+  if(fb.submitting)return;
+  if(!validateIdentity(true)){
+    showFbMessage("還沒送出：請先在上方填好你的姓名、班級、座號，再送出回饋。",false);
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+  if(!fb.item){
+    showFbMessage("還沒送出：請先選擇一位同學，看完他的作品再寫回饋。",false);
+    $("fbTarget").focus();
+    return;
+  }
+  var missing=[];
+  if(!fb.scores.emotion)missing.push("表情與情緒");
+  if(!fb.scores.line)missing.push("台詞創意與貼切");
+  if(!fb.scores.scene)missing.push("場景安排完整");
+  if(missing.length){
+    showFbMessage("還沒送出：「"+missing.join("」、「")+"」還沒評分，請點星星給 1–5 分。",false);
+    return;
+  }
+  var like=fbText("fbLike");
+  if(like.length<FB_MIN_LIKE){
+    showFbMessage("還沒送出：「我最喜歡的地方」至少寫 "+FB_MIN_LIKE
+      +" 個字（現在 "+like.length+" 字），寫清楚喜歡哪裡、為什麼。",false);
+    $("fbLike").focus();
+    return;
+  }
+  var payload={action:"feedback",
+    reviewer:normalizeIdentity(getIdentity()),
+    target:normalizeIdentity(fb.item.student),
+    scores:{emotion:fb.scores.emotion,line:fb.scores.line,scene:fb.scores.scene},
+    texts:{like:like,learn:fbText("fbLearn"),suggest:fbText("fbSuggest")},
+    createdAt:new Date().toISOString()};
+  fb.submitting=true;
+  var btn=$("btnFbSubmit");
+  btn.disabled=true;btn.textContent="送出中…";
+  hideFbMessage();
+  try{
+    var res=await fetch(endpoint,{method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(payload)});
+    var text=await res.text(), json=null;
+    try{json=JSON.parse(text);}catch(e){}
+    /* 後端未開啟互評接收前，回應不會是明確 {ok:true}，一律視為未送出 */
+    if(!res.ok||!json||json.ok!==true)throw new Error("feedback failed");
+    showFbMessage("✓ 回饋已送出！謝謝你認真看 "+identityLabel(fb.item.student)
+      +" 的作品（"+nowTimeSec()+"）。想修改可以改好再送一次，會更新這則回饋；也可以換一位同學繼續評。",true);
+  }catch(e){
+    showFbMessage("回饋還沒送出去：雲端可能還沒開啟互評接收，或連線失敗。請告訴老師，稍後再按一次「送出回饋」。你的回饋還在畫面上，沒有不見。",false);
+  }finally{
+    fb.submitting=false;
+    btn.disabled=false;btn.textContent="送出回饋";
+  }
+}
+
+/* ---- 老師：互評統計與 CSV（行動研究分析） ---- */
+function fbNum(v){
+  var n=parseFloat(v);
+  return isFinite(n)?n:0;
+}
+function normalizeFeedback(item){
+  item=item||{};
+  var scores=item.scores||{}, texts=item.texts||{};
+  return {reviewer:normalizeIdentity(item.reviewer||{}),
+    target:normalizeIdentity(item.target||{}),
+    scores:{emotion:fbNum(scores.emotion),line:fbNum(scores.line),scene:fbNum(scores.scene)},
+    texts:{like:String(texts.like||""),learn:String(texts.learn||""),
+      suggest:String(texts.suggest||"")},
+    createdAt:item.createdAt||""};
+}
+function summarizeFeedback(items){
+  var list=(items||[]).map(normalizeFeedback);
+  var reviewers={}, byTarget={}, order=[];
+  var sum={emotion:0,line:0,scene:0};
+  list.forEach(function(f){
+    reviewers[identityKey(f.reviewer)]=1;
+    var key=identityKey(f.target);
+    if(!byTarget[key]){
+      byTarget[key]={target:f.target,count:0,emotion:0,line:0,scene:0};
+      order.push(key);
+    }
+    var t=byTarget[key];
+    t.count++;
+    ["emotion","line","scene"].forEach(function(k){
+      t[k]+=f.scores[k];sum[k]+=f.scores[k];
+    });
+  });
+  var targets=order.map(function(key){
+    var t=byTarget[key];
+    return {target:t.target,count:t.count,
+      avgEmotion:t.emotion/t.count,avgLine:t.line/t.count,avgScene:t.scene/t.count,
+      avgAll:(t.emotion+t.line+t.scene)/(t.count*3)};
+  }).sort(function(a,b){
+    return String(a.target["class"]).localeCompare(String(b.target["class"]),"zh-Hant",{numeric:true})
+      || (parseFloat(a.target.seat)||0)-(parseFloat(b.target.seat)||0)
+      || String(a.target.name).localeCompare(String(b.target.name),"zh-Hant");
+  });
+  var n=list.length;
+  return {total:n,reviewerCount:Object.keys(reviewers).length,
+    targetCount:targets.length,
+    avgEmotion:n?sum.emotion/n:0,avgLine:n?sum.line/n:0,avgScene:n?sum.scene/n:0,
+    targets:targets,items:list};
+}
+function csvEscape(v){
+  var s=String(v==null?"":v);
+  /* 防試算表公式注入：學生文字若以 = + - @ 開頭，Excel 可能當公式執行，
+     前面加單引號讓它只當文字（行動研究開 CSV 分析時才安全） */
+  if(/^\s*[=+\-@]/.test(s))s="'"+s;
+  return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function formatCsvTime(iso){
+  var d=new Date(iso);
+  if(isNaN(d.getTime()))return String(iso||"");
+  function p(n){return ("0"+n).slice(-2);}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())
+    +" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+function buildFeedbackCsv(items){
+  var header=["時間","評者班級","評者座號","評者姓名","被評班級","被評座號","被評姓名",
+    "表情情緒分","台詞分","場景分","喜歡的地方","學到什麼","建議"];
+  var rows=(items||[]).map(normalizeFeedback).map(function(f){
+    return [formatCsvTime(f.createdAt),
+      f.reviewer["class"],f.reviewer.seat,f.reviewer.name,
+      f.target["class"],f.target.seat,f.target.name,
+      f.scores.emotion,f.scores.line,f.scores.scene,
+      f.texts.like,f.texts.learn,f.texts.suggest];
+  });
+  return [header].concat(rows).map(function(row){
+    return row.map(csvEscape).join(",");
+  }).join("\r\n")+"\r\n";
+}
+function fmtAvg(n){return (Math.round(n*100)/100).toFixed(2);}
+async function loadFbStats(){
+  var status=$("fbStatsStatus"), btn=$("btnFbStats");
+  /* 老師密碼只放在輸入框、隨請求送後端驗證：不寫在程式裡、不存本機，
+     學生就算加 ?teacher=1 或直接打端點，沒有密碼也拿不到全班互評 */
+  var key=$("fbTeacherKey")?$("fbTeacherKey").value.trim():"";
+  if(!key){
+    if(status)status.textContent="請先輸入老師密碼，再讀取互評統計。";
+    if($("fbTeacherKey"))$("fbTeacherKey").focus();
+    return;
+  }
+  if(status)status.textContent="讀取互評資料中…";
+  if(btn)btn.disabled=true;
+  try{
+    /* 密碼放 POST body，不放網址參數，避免進瀏覽器歷史與伺服器日誌 */
+    var res=await fetch(endpoint,{method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"feedback-list",key:key})});
+    var json=await res.json();
+    if(!res.ok||!json||json.ok!==true||!Array.isArray(json.items))
+      throw new Error("feedback-list failed");
+    fb.statsItems=json.items;
+    renderFbStats();
+    if(status)status.textContent="已讀取 "+json.items.length+" 則回饋（"+nowTime()+"）。";
+  }catch(e){
+    fb.statsItems=null;
+    $("btnFbCsv").disabled=true;
+    if(status)status.textContent="讀不到互評資料：老師密碼不正確、雲端還沒開啟互評功能（feedback-list），或連線失敗。確認後再按一次。";
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+function renderFbStats(){
+  var s=summarizeFeedback(fb.statsItems||[]);
+  $("btnFbCsv").disabled=!s.total;
+  $("fbSummary").innerHTML=
+    "<span>總回饋 <b>"+s.total+"</b> 則</span>"
+    +"<span>評者 <b>"+s.reviewerCount+"</b> 人</span>"
+    +"<span>被評 <b>"+s.targetCount+"</b> 人</span>"
+    +(s.total
+      ? "<span>表情情緒平均 <b>"+fmtAvg(s.avgEmotion)+"</b></span>"
+        +"<span>台詞平均 <b>"+fmtAvg(s.avgLine)+"</b></span>"
+        +"<span>場景平均 <b>"+fmtAvg(s.avgScene)+"</b></span>"
+      : "");
+  $("fbAverages").innerHTML=s.targets.map(function(t){
+    return "<li><span class=\"who\">"+esc(identityLabel(t.target))+"</span>"
+      +"<span class=\"nums\">收到 "+t.count+" 則・表情情緒 <b>"+fmtAvg(t.avgEmotion)
+      +"</b>・台詞 <b>"+fmtAvg(t.avgLine)+"</b>・場景 <b>"+fmtAvg(t.avgScene)
+      +"</b>・綜合 <b>"+fmtAvg(t.avgAll)+"</b></span></li>";
+  }).join("");
+  $("fbList").innerHTML=s.items.map(function(f){
+    return "<li><div class=\"fb-head\">"+esc(identityLabel(f.reviewer))+" → "
+      +esc(identityLabel(f.target))
+      +" <span class=\"when\">"+esc(formatCsvTime(f.createdAt))+"</span></div>"
+      +"<div class=\"fb-scores\">表情情緒 "+f.scores.emotion+" 分・台詞 "
+      +f.scores.line+" 分・場景 "+f.scores.scene+" 分</div>"
+      +(f.texts.like?"<p><b>最喜歡：</b>"+esc(f.texts.like)+"</p>":"")
+      +(f.texts.learn?"<p><b>學到了：</b>"+esc(f.texts.learn)+"</p>":"")
+      +(f.texts.suggest?"<p><b>建議：</b>"+esc(f.texts.suggest)+"</p>":"")
+      +"</li>";
+  }).join("");
+}
+function downloadFbCsv(){
+  if(!fb.statsItems||!fb.statsItems.length)return;
+  var csv="\ufeff"+buildFeedbackCsv(fb.statsItems); /* BOM 讓 Excel 正確讀中文 */
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="湖心亭看雪互評回饋.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+}
+function initPeerReview(isTeacher,isDisplay){
+  buildFbStars();
+  ["emotion","line","scene"].forEach(syncFbStars);
+  updateFbReviewer();
+  $("btnFbRefresh").addEventListener("click",loadFbTargets);
+  $("fbTarget").addEventListener("change",function(){
+    hideFbMessage();
+    selectFbTarget(this.value);
+  });
+  $("btnFbPrevScene").addEventListener("click",function(){
+    stopFbPlay();fb.scenePos--;renderFbPreview();
+  });
+  $("btnFbNextScene").addEventListener("click",function(){
+    stopFbPlay();fb.scenePos++;renderFbPreview();
+  });
+  $("btnFbPlay").addEventListener("click",playFbWork);
+  [["fbLike","fbLikeCount",FB_MIN_LIKE],["fbLearn","fbLearnCount",0],
+   ["fbSuggest","fbSuggestCount",0]].forEach(function(cfg){
+    $(cfg[0]).addEventListener("input",function(){
+      syncFbCount(cfg[0],cfg[1],cfg[2]);
+    });
+    syncFbCount(cfg[0],cfg[1],cfg[2]);
+  });
+  $("btnFbSubmit").addEventListener("click",submitFeedback);
+  if(isTeacher&&$("btnFbStats")){
+    $("btnFbStats").addEventListener("click",loadFbStats);
+    $("btnFbCsv").addEventListener("click",downloadFbCsv);
+  }
+  if(!isDisplay)loadFbTargets(); /* 展示模式不需名單，避免多打雲端 */
+}
+
 /* ---- 初始化身分／端點／事件 ---- */
 function initCloud(){
   var params=new URLSearchParams(window.location.search);
@@ -2366,12 +3018,12 @@ function initCloud(){
      端點不接受網址參數指定，避免學生資料被導向別的伺服器。 */
   var isTeacher=params.get("teacher")==="1"&&params.get("display")!=="1";
   if(isTeacher){
-    ["btnNewClass","btnSettings","newClassConfirm"].forEach(function(elId){
+    ["btnNewClass","btnSettings","newClassConfirm","fbTeacher"].forEach(function(elId){
       $(elId).hidden=false;
     });
     /* settingsPanel 維持收合，點「設定（老師）」才展開 */
   }else{
-    ["btnNewClass","btnSettings","newClassConfirm","settingsPanel"].forEach(function(elId){
+    ["btnNewClass","btnSettings","newClassConfirm","settingsPanel","fbTeacher"].forEach(function(elId){
       var el=$(elId);
       if(el&&el.parentNode)el.parentNode.removeChild(el);
     });
@@ -2400,6 +3052,7 @@ function initCloud(){
     $(elId).addEventListener("input",function(){
       this.classList.remove("invalid");
       hideSubmitMessage(); /* 身分變了，舊的送出確認不算數 */
+      updateFbReviewer(); /* 互評評者跟著身分走，自己也從可評名單移除 */
       lsSet(ID_KEY,JSON.stringify(getIdentity())); /* 自動記住身分 */
       clearTimeout(identityTimer);
       var id=getIdentity();
@@ -2493,6 +3146,7 @@ function initCloud(){
       }
     }catch(e){}
   }
+  initPeerReview(isTeacher,params.get("display")==="1");
   if(params.get("display")==="1")openDisplay();
 }
 
